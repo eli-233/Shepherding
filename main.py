@@ -2,6 +2,7 @@ import csv
 import os
 from mark_attendance import mark_attendance, view_today
 from check_absent import get_members, get_present_today
+from church_setup import run_setup_if_needed
 from datetime import datetime
 
 def register_member():
@@ -29,6 +30,7 @@ def check_absent():
         for name in absent:
             print(f"- {name} -> follow up")
 
+config = run_setup_if_needed()
 while True:
     print("\n=== Shepherding ===")
     print("1. Register member")
