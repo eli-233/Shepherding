@@ -33,10 +33,10 @@ Built first in Accra, Ghana. Made open source for any church, anywhere.
 ## Roadmap
 
 - [x] Project design
-- [ ] Member registration (name + photo)
+- [x] Member registration (name + photo)
 - [ ] Face recognition at entrance
-- [ ] Automatic attendance logging
-- [ ] Absent member detection (2+ services)
+- [x] Automatic attendance logging
+- [x] Absent member detection (2+ services)
 - [ ] Leader dashboard
 - [ ] WhatsApp absence alerts
 
