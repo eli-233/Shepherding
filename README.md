@@ -38,7 +38,7 @@ Built first in Accra, Ghana. Made open source for any church, anywhere.
 - [x] Automatic attendance logging
 - [x] Absent member detection (2+ services)
 - [ ] Leader dashboard
-- [ ] WhatsApp /SMS absence alerts
+- [ ] WhatsApp / SMS absence alerts
 
 ## Privacy
 
