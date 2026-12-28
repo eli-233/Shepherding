@@ -30,7 +30,7 @@
   <p class="gold">━━━━ 🌿</p>
   <p>Care for His people</p>
   <a href="dashboard.html">Dashboard</a>
-  <a href="#">Register Member</a>
+  <a href="register.html">Register Member</a>
   <a href="#">Mark Attendance</a>
   <a href="#">Absent Alerts</a>
   <a href="#">Departments and Service Days</a>
@@ -48,7 +48,7 @@
     <div>
       <select><option>Branch - Nickname</option></select>
       <button class="btn">+ Add Leader</button>
-      <button class="btn">+ Register Member</button>
+      <button class="btn" onclick="goRegister()">+ Register Member</button>
     </div>
   </div>
 
@@ -85,6 +85,10 @@ function suggest(){
   ).forEach(m => {
     box.innerHTML += "<div>" + (m.known_name || m.first_name) + " " + m.last_name + " - " + m.department + "</div>";
   });
+}
+  function goRegister(){
+  document.body.style.opacity = "0.4";
+  setTimeout(function(){ window.location.href = "register.html"; }, 900);
 }
 </script>
 </body>
