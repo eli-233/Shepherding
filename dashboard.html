@@ -72,7 +72,15 @@
 </main>
 
 <script>
-const members = [];
+const members = JSON.parse(localStorage.getItem("shepherding_members") || "[]");
+const records = JSON.parse(localStorage.getItem("shepherding_attendance") || "[]");
+const latest = records[records.length - 1];
+const presentCount = latest ? latest.present.length : 0;
+
+document.getElementById("totalMembers").textContent = members.length;
+document.getElementById("presentToday").textContent = presentCount;
+document.getElementById("absentToday").textContent = Math.max(members.length - presentCount, 0);
+document.getElementById("needsFollowUp").textContent = members.filter(m => !m.shepherd).length;
 function suggest(){
   const text = document.getElementById("search").value.toLowerCase();
   const box = document.getElementById("suggestions");
