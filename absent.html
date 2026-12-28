@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absent Alerts - Shepherding</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#12275a;display:flex}
+  .sidebar{width:240px;min-height:100vh;background:#0b2a6b;color:white;padding:24px;box-sizing:border-box}
+  .sidebar a{display:block;color:white;text-decoration:none;padding:12px 0}
+  .gold{color:#d4af37}.main{flex:1;padding:28px}
+  .box{background:white;padding:28px;border-radius:18px;max-width:860px}
+  label{font-weight:bold;display:block;margin-top:16px}
+  input,select{padding:12px;margin-top:6px;border:1px solid #c9d6f2;border-radius:10px}
+  button{background:#1450b4;color:white;border:0;padding:11px 15px;border-radius:10px;cursor:pointer;margin:8px 6px 0 0}
+  .light{background:white;color:#1450b4;border:1px solid #1450b4}
+  .alert{padding:16px;border:1px solid #f0d9a8;background:#fff8e8;border-radius:14px;margin-top:14px}
+  .urgent{border-color:#e8a8a8;background:#fff0f0}
+  #loading{display:none;text-align:center;font-size:28px;margin-top:18px;animation:blink 1.2s infinite}
+  @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <h1>Shepherd<span class="gold">i</span>ng</h1>
+  <p class="gold">━━━━ 🌿</p>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="register.html">Register Member</a>
+  <a href="attendance.html">Mark Attendance</a>
+  <a href="absent.html">Absent Alerts</a>
+  <a href="#">Departments and Service Days</a>
+  <a href="#">Leaders and Access</a>
+  <a href="#">Settings</a>
+</aside>
+
+<main class="main">
+  <div style="text-align:right">
+    <select><option>Branch - Nickname</option></select>
+    <button>+ Add Leader</button>
+    <button onclick="location.href='register.html'">+ Register Member</button>
+  </div>
+
+  <h2>Absent Alerts</h2>
+  <p>Members who missed a service they normally attend.</p>
+
+  <div class="box">
+    <label>Service</label>
+    <select id="service">
+      <option>Morning Service</option>
+      <option>Evening Service</option>
+      <option>Midweek Service</option>
+      <option>Prayer Meeting</option>
+    </select>
+
+    <label>Alert after</label>
+    <select id="after">
+      <option>1 missed service</option>
+      <option>2 missed services</option>
+      <option>3 missed services</option>
+    </select>
+
+    <br><button onclick="checkAbsent()">Check Absent</button>
+    <div id="loading">🐑 🐑 🐑 🧑🏾‍🌾<br><small>Loading...</small></div>
+    <div id="list"></div>
+  </div>
+</main>
+
+<script>
+const absentMembers = [];
+
+function checkAbsent(){
+  document.getElementById("loading").style.display = "block";
+  setTimeout(function(){
+    document.getElementById("loading").style.display = "none";
+    showAbsent();
+  }, 1500);
+}
+
+function showAbsent(){
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  if(absentMembers.length === 0){
+    list.innerHTML = "<p>No absent alerts yet. Once attendance is saved, members who missed will appear here.</p>";
+    return;
+  }
+
+  absentMembers.forEach(m => {
+    const name = (m.known_name || m.first_name) + " " + m.last_name;
+    list.innerHTML += `
+      <div class="alert ${m.missed >= 3 ? 'urgent' : ''}">
+        <b>${name}</b> - ${m.department}<br>
+        <small>Missed ${m.missed} service(s) - Shepherd: ${m.shepherd || 'Not assigned'}</small><br>
+        <button onclick="sendSMS('${name}')">Send SMS</button>
+        <button class="light" onclick="shareToShepherd('${name}')">Share to Shepherd</button>
+        <button class="light" onclick="markFollowedUp('${name}')">Followed Up ✓</button>
+      </div>`;
+  });
+}
+
+function sendSMS(name){
+  alert("SMS will be sent to " + name + " once SMS is connected.");
+}
+function shareToShepherd(name){
+  alert(name + " shared to their shepherd for follow-up.");
+}
+function markFollowedUp(name){
+  alert(name + " marked as followed up.");
+}
+</script>
+</body>
+</html>
