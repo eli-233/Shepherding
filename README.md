@@ -1,53 +1,34 @@
 # Shepherding
+Care for His people.
 
-**Open-source church attendance that helps leaders notice who's missing.**
+A church follow-up app that helps leaders know who was present,
+who was absent, and who needs to be followed up, with care.
 
-Shepherding is a Python-based attendance and member care system for small to mid-size churches (50 members upward).
+## Features
+- [x] Church setup: mother church, branches, branch nickname (optional), branch location (optional)
+- [x] Church logo and background image upload
+- [x] Leader login with title, fingerprint, and face recognition
+- [x] Register member: known name (optional), first, last, other names
+- [x] Multiple phone numbers, main number for SMS alerts
+- [x] Invited by, department, Member / Student / Visitor status
+- [x] Standard departments for all churches, plus add your own department
+- [x] Assigned shepherd for every member
+- [x] Service days: select days, rename services, number of services per day
+- [x] Mark attendance by service, face recognition check-in
+- [x] Search by known name, first name, or last name, suggestions from first letter
+- [x] Absent alerts after missed services, with department and shepherd
+- [x] Share follow-up to shepherd via WhatsApp, SMS, Instagram, Snapchat, Email
+- [x] Mark as followed up with report, reminders until attended to
+- [x] Access levels: full, department only, assigned only
+- [x] Add leader, remove leader / shepherd who leaves the branch
+- [x] Customise: light/dark mode, button and background colours, royal blue theme
+- [x] Loading animation: three sheep and a shepherd, fading in and out
+- [ ] Mobile app
+- [ ] Laptop / web app (main view)
 
-Most churches still use manual registers. They are slow, inaccurate, and leaders only realise a member has stopped coming weeks later. Shepherding fixes that.
-
-## How it works
-
-1. **Register once** - A member is registered with their name and a photo, with their consent.
-2. **Walk in** - A camera at the main entrance of the auditorium recognises members as they arrive.
-3. **Auto attendance** - Attendance is automatically saved to a database with date and time.
-4. **Care alerts** - If a member is absent for 2-3 consecutive services, Shepherding alerts church leaders to follow up and check on them.
-
-It's not just about counting people. It's about shepherding people.
-
-## Who it's for
-
-- Churches with 50+ members
-- Churches that cannot afford commercial church management software
-- Leaders who want accurate attendance and early follow-up
-
-Built first in Accra, Ghana. Made open source for any church, anywhere.
-
-## Tech Stack
-
-- Python
-- OpenCV / face recognition
-- SQLite (V1), PostgreSQL planned
-- WhatsApp / SMS alerts planned
-
-## Roadmap
-
-- [x] Project design
-- [x] Member registration (name + photo)
-- [ ] Face recognition at entrance
-- [x] Automatic attendance logging
-- [x] Absent member detection (2+ services)
-- [ ] Leader dashboard
-- [ ] WhatsApp / SMS absence alerts
-
-## Privacy
-
-Facial recognition is only used with member consent. Member photos and attendance data belong to the church and are stored in their own database. Shepherding does not sell or share member data.
-
-## Status
-
-In active development. Contributions, ideas, and feedback from churches and developers are welcome.
-
-## License
-
-MIT License - free for any church to use and modify.
+## Files
+- `settings.json` - church, branches, departments, theme
+- `register_member.py` - register a member
+- `mark_attendance.py` - mark who is present
+- `check_absent.py` - absent alerts and follow-up
+- `leaders.py` - leaders, access levels, remove shepherd
