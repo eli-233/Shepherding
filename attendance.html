@@ -74,7 +74,7 @@
 </main>
 
 <script>
-const members = [];
+const members = JSON.parse(localStorage.getItem("shepherding_members") || "[]");
 let present = [];
 
 document.getElementById("date").valueAsDate = new Date();
