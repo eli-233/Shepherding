@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Member - Shepherding</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#12275a;display:flex}
+  .sidebar{width:240px;min-height:100vh;background:#0b2a6b;color:white;padding:24px;box-sizing:border-box}
+  .sidebar a{display:block;color:white;text-decoration:none;padding:12px 0}
+  .gold{color:#d4af37}.main{flex:1;padding:28px}
+  .box{background:white;padding:28px;border-radius:18px;max-width:760px}
+  label{font-weight:bold;display:block;margin-top:16px}
+  input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #c9d6f2;border-radius:10px;box-sizing:border-box}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  button{background:#1450b4;color:white;border:0;padding:13px 18px;border-radius:10px;cursor:pointer;margin-top:20px}
+  .light{background:white;color:#1450b4;border:1px solid #1450b4}
+  #loading{display:none;text-align:center;font-size:28px;margin-top:18px;animation:blink 1.2s infinite}
+  @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <h1>Shepherd<span class="gold">i</span>ng</h1>
+  <p class="gold">━━━━ 🌿</p>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="register.html">Register Member</a>
+  <a href="#">Mark Attendance</a>
+  <a href="#">Absent Alerts</a>
+  <a href="#">Departments and Service Days</a>
+  <a href="#">Leaders and Access</a>
+  <a href="#">Settings</a>
+</aside>
+
+<main class="main">
+  <div style="text-align:right">
+    <select><option>Branch - Nickname</option></select>
+    <button>+ Add Leader</button>
+    <button>+ Register Member</button>
+  </div>
+
+  <h2>Register Member</h2>
+  <div class="box">
+    <label>Photo</label>
+    <input type="file" accept="image/*">
+    <label><input type="checkbox" style="width:auto"> Consent for face recognition</label>
+
+    <div class="row">
+      <div><label>Known Name / Nickname (optional)</label><input id="known"></div>
+      <div><label>First Name</label><input id="first"></div>
+      <div><label>Last Name</label><input id="last"></div>
+      <div><label>Other Names (optional)</label><input id="other"></div>
+    </div>
+
+    <label>Mobile Number for SMS alerts</label>
+    <input id="phone1">
+    <div id="extraPhones"></div>
+    <button class="light" onclick="addPhone()">+ Add another number</button>
+
+    <label>Invited By (optional)</label>
+    <input id="invited">
+
+    <label>Department</label>
+    <select id="department">
+      <option>Media</option><option>Choir</option><option>Ushering</option>
+      <option>Protocol</option><option>Prayer</option>
+      <option>Evangelism / Follow-Up</option><option>Children</option>
+      <option>Youth</option><option>Men</option><option>Women</option>
+      <option>Sanctuary / Cleaning</option><option>Technical / Sound</option>
+      <option>Drama</option><option>Dance</option><option>Hospitality</option>
+      <option>Security</option><option>Not Yet in a Department</option>
+    </select>
+    <button class="light" onclick="addDepartment()">+ Add Department</button>
+
+    <label>Status</label>
+    <select id="status">
+      <option>Member</option><option>Student</option><option>Visitor</option>
+    </select>
+
+    <label>Assigned Shepherd (optional)</label>
+    <input id="shepherd">
+
+    <br><button onclick="saveMember()">Save Member</button>
+    <div id="loading">🐑 🐑 🐑 🧑🏾‍🌾<br><small>Loading...</small></div>
+    <p id="message"></p>
+  </div>
+</main>
+
+<script>
+function addPhone(){
+  const input=document.createElement("input");
+  input.placeholder="Extra number";
+  input.style.marginTop="10px";
+  document.getElementById("extraPhones").appendChild(input);
+}
+function addDepartment(){
+  const name=prompt("New department name:");
+  if(name){
+    const option=document.createElement("option");
+    option.text=name;
+    document.getElementById("department").add(option);
+    document.getElementById("department").value=name;
+  }
+}
+function saveMember(){
+  document.getElementById("loading").style.display="block";
+  setTimeout(function(){
+    document.getElementById("loading").style.display="none";
+    const name=document.getElementById("known").value || document.getElementById("first").value;
+    document.getElementById("message").textContent=name+" registered successfully.";
+  },1500);
+}
+</script>
+</body>
+</html>
