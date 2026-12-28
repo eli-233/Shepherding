@@ -103,11 +103,32 @@ function addDepartment(){
   }
 }
 function saveMember(){
+  const first = document.getElementById("first").value.trim();
+  const last = document.getElementById("last").value.trim();
+  if(!first || !last){ alert("Enter first name and last name."); return; }
+
   document.getElementById("loading").style.display="block";
   setTimeout(function(){
     document.getElementById("loading").style.display="none";
-    const name=document.getElementById("known").value || document.getElementById("first").value;
-    document.getElementById("message").textContent=name+" registered successfully.";
+
+    const member = {
+      known_name: document.getElementById("known").value.trim(),
+      first_name: first,
+      last_name: last,
+      other_names: document.getElementById("other").value.trim(),
+      phone: document.getElementById("phone1").value.trim(),
+      invited_by: document.getElementById("invited").value.trim(),
+      department: document.getElementById("department").value,
+      status: document.getElementById("status").value,
+      shepherd: document.getElementById("shepherd").value.trim()
+    };
+
+    const members = JSON.parse(localStorage.getItem("shepherding_members") || "[]");
+    members.push(member);
+    localStorage.setItem("shepherding_members", JSON.stringify(members));
+
+    const name = member.known_name || member.first_name;
+    document.getElementById("message").textContent = name + " registered and saved. Total members: " + members.length;
   },1500);
 }
 </script>
