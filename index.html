@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shepherding - Care for His people</title>
+<style>
+  body { margin:0; font-family: Arial, sans-serif; background:#0b2a6b; color:#12275a; }
+  .page { display:flex; min-height:100vh; }
+  .left { flex:1; color:white; padding:48px; background:linear-gradient(160deg,#0b2a6b,#1450b4); }
+  .left h1 { font-size:52px; margin:0; }
+  .gold { color:#d4af37; }
+  .leaf { color:#d4af37; letter-spacing:2px; }
+  .right { flex:1; display:flex; align-items:center; justify-content:center; padding:32px; background:#eef3ff; }
+  .box { background:rgba(255,255,255,0.92); padding:36px; border-radius:20px; width:100%; max-width:420px; box-shadow:0 20px 50px rgba(0,0,0,0.18); }
+  label { font-weight:bold; display:block; margin-top:16px; }
+  select, input { width:100%; padding:13px; margin-top:6px; border:1px solid #c9d6f2; border-radius:10px; box-sizing:border-box; }
+  button { width:100%; padding:14px; margin-top:22px; border:0; border-radius:10px; background:#1450b4; color:white; font-size:16px; cursor:pointer; }
+  .small { display:flex; gap:10px; }
+  .small button { background:white; color:#1450b4; border:1px solid #1450b4; }
+  .center { text-align:center; }
+  #loading { display:none; text-align:center; margin-top:20px; font-size:28px; animation:blink 1.2s infinite; }
+  @keyframes blink { 0%{opacity:0.15} 50%{opacity:1} 100%{opacity:0.15} }
+  @media (max-width:800px){ .page{flex-direction:column} .left{padding:28px} .left h1{font-size:38px} }
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="left">
+    <p>🐑 🧑🏾‍🌾</p>
+    <h1>Shepherd<span class="gold">i</span>ng</h1>
+    <p class="leaf">━━━━━━━ 🌿</p>
+    <h2>Care for His people</h2>
+    <p>Care for every soul. Guidance for every flock.</p>
+    <p><i>"I am the good shepherd. The good shepherd lays down his life for the sheep." - John 10:11</i></p>
+  </section>
+
+  <section class="right">
+    <div class="box">
+      <h2 class="center">Welcome back</h2>
+      <p class="center">Sign in to continue</p>
+
+      <label>Title</label>
+      <select id="title">
+        <option>Pastor</option><option>Brother</option><option>Sister</option>
+        <option>Elder</option><option>Deacon</option><option>Bishop</option>
+      </select>
+
+      <label>Name</label>
+      <input id="name" placeholder="Your name">
+
+      <label>Church Name</label>
+      <input id="church" placeholder="Mother church name">
+
+      <label>Password</label>
+      <input id="password" type="password" placeholder="Password">
+
+      <button onclick="signIn()">Sign In</button>
+
+      <p class="center">Or continue with</p>
+      <div class="small">
+        <button>Fingerprint</button>
+        <button>Face</button>
+      </div>
+
+      <div id="loading">🐑 🐑 🐑 🧑🏾‍🌾<br><small>Loading...</small></div>
+
+      <p class="center">New to Shepherding? <a href="#">Create an account</a></p>
+    </div>
+  </section>
+</div>
+
+<script>
+function signIn() {
+  document.getElementById("loading").style.display = "block";
+  setTimeout(function() {
+    alert("Welcome to Shepherding");
+    document.getElementById("loading").style.display = "none";
+  }, 1800);
+}
+</script>
+</body>
+</html>
