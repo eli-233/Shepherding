@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mark Attendance - Shepherding</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#12275a;display:flex}
+  .sidebar{width:240px;min-height:100vh;background:#0b2a6b;color:white;padding:24px;box-sizing:border-box}
+  .sidebar a{display:block;color:white;text-decoration:none;padding:12px 0}
+  .gold{color:#d4af37}.main{flex:1;padding:28px}
+  .box{background:white;padding:28px;border-radius:18px;max-width:820px}
+  label{font-weight:bold;display:block;margin-top:16px}
+  input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #c9d6f2;border-radius:10px;box-sizing:border-box}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  button{background:#1450b4;color:white;border:0;padding:13px 18px;border-radius:10px;cursor:pointer;margin-top:16px}
+  .light{background:white;color:#1450b4;border:1px solid #1450b4}
+  .member{padding:14px;border:1px solid #e3ebff;border-radius:12px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+  .present{background:#e8f7ee;border-color:#9ed3ae}
+  #loading{display:none;text-align:center;font-size:28px;margin-top:18px;animation:blink 1.2s infinite}
+  @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <h1>Shepherd<span class="gold">i</span>ng</h1>
+  <p class="gold">━━━━ 🌿</p>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="register.html">Register Member</a>
+  <a href="attendance.html">Mark Attendance</a>
+  <a href="#">Absent Alerts</a>
+  <a href="#">Departments and Service Days</a>
+  <a href="#">Leaders and Access</a>
+  <a href="#">Settings</a>
+</aside>
+
+<main class="main">
+  <div style="text-align:right">
+    <select style="width:auto"><option>Branch - Nickname</option></select>
+    <button>+ Add Leader</button>
+    <button onclick="location.href='register.html'">+ Register Member</button>
+  </div>
+
+  <h2>Mark Attendance</h2>
+  <div class="box">
+    <div class="row">
+      <div>
+        <label>Date</label>
+        <input type="date" id="date">
+      </div>
+      <div>
+        <label>Service</label>
+        <select id="service">
+          <option>Morning Service</option>
+          <option>Evening Service</option>
+          <option>Midweek Service</option>
+          <option>Prayer Meeting</option>
+          <option>Department Meeting</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="light" onclick="addService()">+ Add Service</button>
+
+    <label>Search member</label>
+    <input id="search" placeholder="Known name, first name, or last name" oninput="showMembers()">
+
+    <div id="list"></div>
+
+    <button onclick="saveAttendance()">Save Attendance</button>
+    <div id="loading">🐑 🐑 🐑 🧑🏾‍🌾<br><small>Loading...</small></div>
+    <p id="message"></p>
+  </div>
+</main>
+
+<script>
+const members = [];
+let present = [];
+
+document.getElementById("date").valueAsDate = new Date();
+
+function addService(){
+  const name = prompt("New service name:");
+  if(name){
+    const option = document.createElement("option");
+    option.text = name;
+    document.getElementById("service").add(option);
+    document.getElementById("service").value = name;
+  }
+}
+
+function showMembers(){
+  const text = document.getElementById("search").value.toLowerCase();
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  members.filter(m =>
+    !text ||
+    m.known_name.toLowerCase().startsWith(text) ||
+    m.first_name.toLowerCase().startsWith(text) ||
+    m.last_name.toLowerCase().startsWith(text)
+  ).forEach(m => {
+    const name = (m.known_name || m.first_name) + " " + m.last_name;
+    const isPresent = present.includes(name);
+    list.innerHTML += `
+      <div class="member ${isPresent ? 'present' : ''}">
+        <span><b>${name}</b><br><small>${m.department}</small></span>
+        <button onclick="togglePresent('${name}')">${isPresent ? 'Present ✓' : 'Mark Present'}</button>
+      </div>`;
+  });
+
+  if(members.length === 0){
+    list.innerHTML = "<p>No members yet. Register members first, then they will appear here.</p>";
+  }
+}
+
+function togglePresent(name){
+  if(present.includes(name)){
+    present = present.filter(p => p !== name);
+  } else {
+    present.push(name);
+  }
+  showMembers();
+}
+
+function saveAttendance(){
+  document.getElementById("loading").style.display = "block";
+  setTimeout(function(){
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("message").textContent =
+      present.length + " present saved for " + document.getElementById("service").value + ".";
+  }, 1500);
+}
+
+showMembers();
+</script>
+</body>
+</html>
