@@ -127,8 +127,19 @@ function saveAttendance(){
   document.getElementById("loading").style.display = "block";
   setTimeout(function(){
     document.getElementById("loading").style.display = "none";
+
+    const record = {
+      date: document.getElementById("date").value,
+      service: document.getElementById("service").value,
+      present: present
+    };
+
+    const records = JSON.parse(localStorage.getItem("shepherding_attendance") || "[]");
+    records.push(record);
+    localStorage.setItem("shepherding_attendance", JSON.stringify(records));
+
     document.getElementById("message").textContent =
-      present.length + " present saved for " + document.getElementById("service").value + ".";
+      present.length + " present saved for " + record.service + " on " + record.date + ".";
   }, 1500);
 }
 
