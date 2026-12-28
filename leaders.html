@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaders and Access - Shepherding</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#12275a;display:flex}
+  .sidebar{width:240px;min-height:100vh;background:#0b2a6b;color:white;padding:24px;box-sizing:border-box}
+  .sidebar a{display:block;color:white;text-decoration:none;padding:12px 0}
+  .gold{color:#d4af37}.main{flex:1;padding:28px}
+  .box{background:white;padding:28px;border-radius:18px;max-width:860px}
+  label{font-weight:bold;display:block;margin-top:16px}
+  input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #c9d6f2;border-radius:10px;box-sizing:border-box}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  button{background:#1450b4;color:white;border:0;padding:12px 16px;border-radius:10px;cursor:pointer;margin-top:16px}
+  .light{background:white;color:#1450b4;border:1px solid #1450b4}
+  .danger{background:white;color:#b42318;border:1px solid #b42318}
+  .leader{padding:16px;border:1px solid #e3ebff;border-radius:14px;margin-top:14px}
+  #loading{display:none;text-align:center;font-size:28px;margin-top:18px;animation:blink 1.2s infinite}
+  @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <h1>Shepherd<span class="gold">i</span>ng</h1>
+  <p class="gold">━━━━ 🌿</p>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="register.html">Register Member</a>
+  <a href="attendance.html">Mark Attendance</a>
+  <a href="absent.html">Absent Alerts</a>
+  <a href="departments.html">Departments and Service Days</a>
+  <a href="leaders.html">Leaders and Access</a>
+  <a href="#">Settings</a>
+</aside>
+
+<main class="main">
+  <div style="text-align:right">
+    <select style="width:auto"><option>Branch - Nickname</option></select>
+    <button onclick="document.getElementById('name').focus()">+ Add Leader</button>
+    <button onclick="location.href='register.html'">+ Register Member</button>
+  </div>
+
+  <h2>Leaders and Access</h2>
+  <p>Add shepherds and choose what each one can see and do.</p>
+
+  <div class="box">
+    <div class="row">
+      <div>
+        <label>Title</label>
+        <select id="title">
+          <option>Pastor</option><option>Brother</option><option>Sister</option>
+          <option>Elder</option><option>Deacon</option><option>Bishop</option>
+        </select>
+      </div>
+      <div>
+        <label>Name</label>
+        <input id="name" placeholder="Leader name">
+      </div>
+      <div>
+        <label>Mobile Number</label>
+        <input id="phone" placeholder="For SMS alerts">
+      </div>
+      <div>
+        <label>Department</label>
+        <select id="department">
+          <option>Media</option><option>Choir</option><option>Ushering</option>
+          <option>Protocol</option><option>Prayer</option>
+          <option>Evangelism / Follow-Up</option><option>Children</option>
+          <option>Youth</option><option>Men</option><option>Women</option>
+          <option>All Departments</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Access Level</label>
+    <select id="access">
+      <option>Shepherd - only my assigned members</option>
+      <option>Department Head - my whole department</option>
+      <option>Branch Pastor - my whole branch</option>
+      <option>Mother Church Admin - all branches</option>
+    </select>
+
+    <label><input type="checkbox" id="canRegister" style="width:auto"> Can register members</label>
+    <label><input type="checkbox" id="canAttendance" checked style="width:auto"> Can mark attendance</label>
+    <label><input type="checkbox" id="canAlerts" checked style="width:auto"> Receives absent alerts</label>
+
+    <button onclick="addLeader()">Add Leader</button>
+    <div id="loading">🐑 🐑 🐑 🧑🏾‍🌾<br><small>Loading...</small></div>
+    <div id="list"></div>
+
+    <h3 style="margin-top:36px">Change a Member's Shepherd</h3>
+    <p><small>Admin and Branch Pastor only. Department Heads can change shepherds in their own department.</small></p>
+
+    <label>Member</label>
+    <input id="changeMember" placeholder="Known name, first name, or last name">
+
+    <label>Current Shepherd</label>
+    <input id="currentShepherd" placeholder="Current shepherd (optional)">
+
+    <label>New Shepherd</label>
+    <select id="newShepherd">
+      <option value="">Select new shepherd</option>
+      <option value="none">No shepherd yet - Needs a Shepherd</option>
+    </select>
+
+    <button onclick="changeShepherd()">Change Shepherd</button>
+    <p id="changeMessage"></p>
+  </div>
+</main>
+
+<script>
+let leaders = [];
+
+function addLeader(){
+  const name = document.getElementById("name").value.trim();
+  if(!name){ alert("Enter the leader's name first."); return; }
+  document.getElementById("loading").style.display = "block";
+  setTimeout(function(){
+    document.getElementById("loading").style.display = "none";
+    leaders.push({
+      title: document.getElementById("title").value,
+      name: name,
+      department: document.getElementById("department").value,
+      access: document.getElementById("access").value
+    });
+    drawLeaders();
+    document.getElementById("name").value = "";
+  }, 1200);
+}
+
+function drawLeaders(){
+  refreshShepherdList();
+  document.getElementById("list").innerHTML = leaders.map((l, i) => `
+    <div class="leader">
+      <b>${l.title} ${l.name}</b> - ${l.department}<br>
+      <small>${l.access}</small><br>
+      <button class="light" onclick="alert('Access editing coming with accounts.')">Edit Access</button>
+      <button class="danger" onclick="removeLeader(${i})">Remove Shepherd</button>
+    </div>`).join("");
+}
+
+function refreshShepherdList(){
+  const select = document.getElementById("newShepherd");
+  select.innerHTML = '<option value="">Select new shepherd</option>' +
+    '<option value="none">No shepherd yet - Needs a Shepherd</option>';
+  leaders.forEach(l => {
+    const option = document.createElement("option");
+    option.text = l.title + " " + l.name;
+    option.value = l.title + " " + l.name;
+    select.add(option);
+  });
+}
+
+function changeShepherd(){
+  const member = document.getElementById("changeMember").value.trim();
+  const current = document.getElementById("currentShepherd").value.trim();
+  const next = document.getElementById("newShepherd").value;
+  if(!member){ alert("Enter the member's name first."); return; }
+  if(!next){ alert("Select the new shepherd."); return; }
+  const message = next === "none"
+    ? member + " now has no shepherd and is in Needs a Shepherd."
+    : member + " moved" + (current ? " from " + current : "") + " to " + next + ".";
+  if(confirm(message + " Continue?")){
+    document.getElementById("changeMessage").textContent = message;
+  }
+}
+
+function removeLeader(i){
+  if(confirm("Remove " + leaders[i].title + " " + leaders[i].name + " as a shepherd? Their members will go to Needs a Shepherd.")){
+    leaders.splice(i, 1);
+    drawLeaders();
+  }
+}
+</script>
+</body>
+</html>
