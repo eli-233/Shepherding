@@ -1,6 +1,30 @@
 {
-  "range": "151 - 500",
-  "total_members": 300,
-  "per_shepherd": 15,
-  "shepherds": 20
+  "mother_church_name": "",
+  "church_logo": "",
+  "background_image": "",
+  "branches": [
+    {
+      "branch_name": "",
+      "branch_nickname": "",
+      "branch_location": ""
+    }
+  ],
+  "theme": {
+    "primary_colour": "royal_blue",
+    "accent_colour": "gold",
+    "mode": "light",
+    "background_colour": "white",
+    "button_colour": "royal_blue"
+  },
+  "departments": [
+    "Media", "Choir", "Ushering", "Protocol", "Prayer",
+    "Evangelism / Follow-Up", "Children", "Youth",
+    "Men", "Women", "Sanctuary / Cleaning",
+    "Technical / Sound", "Drama", "Dance",
+    "Hospitality", "Security", "Not Yet in a Department"
+  ],
+  "service_days": [],
+  "titles": ["Pastor", "Brother", "Sister", "Elder", "Deacon", "Bishop"],
+  "member_status": ["Member", "Student", "Visitor"],
+  "loading_animation": "three_sheep_and_shepherd_fade_in_out"
 }
