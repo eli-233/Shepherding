@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings - Shepherding</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#12275a;display:flex}
+  .sidebar{width:240px;min-height:100vh;background:#0b2a6b;color:white;padding:24px;box-sizing:border-box}
+  .sidebar a{display:block;color:white;text-decoration:none;padding:12px 0}
+  .gold{color:#d4af37}.main{flex:1;padding:28px}
+  .box{background:white;padding:28px;border-radius:18px;max-width:860px}
+  label{font-weight:bold;display:block;margin-top:16px}
+  input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #c9d6f2;border-radius:10px;box-sizing:border-box}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  button{background:#1450b4;color:white;border:0;padding:12px 16px;border-radius:10px;cursor:pointer;margin-top:16px}
+  .light{background:white;color:#1450b4;border:1px solid #1450b4}
+  .branch{padding:14px;border:1px solid #e3ebff;border-radius:12px;margin-top:12px}
+  #loading{display:none;text-align:center;font-size:28px;margin-top:18px;animation:blink 1.2s infinite}
+  @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <h1>Shepherd<span class="gold">i</span>ng</h1>
+  <p class="gold">━━━━ 🌿</p>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="register.html">Register Member</a>
+  <a href="attendance.html">Mark Attendance</a>
+  <a href="absent.html">Absent Alerts</a>
+  <a href="departments.html">Departments and Service Days</a>
+  <a href="leaders.html">Leaders and Access</a>
+  <a href="settings.html">Settings</a>
+</aside>
+
+<main class="main">
+  <div style="text-align:right">
+    <select style="width:auto" id="branchSelect"><option>Branch - Nickname</option></select>
+    <button onclick="location.href='leaders.html'">+ Add Leader</button>
+    <button onclick="location.href='register.html'">+ Register Member</button>
+  </div>
+
+  <h2>Settings</h2>
+
+  <div class="box">
+    <h3>Church</h3>
+    <label>Mother Church Name</label>
+    <input id="church" placeholder="Your mother church name">
+    <label>Church Logo</label>
+    <input type="file" accept="image/*">
+
+    <h3 style="margin-top:32px">Branches</h3>
+    <div class="row">
+      <div><label>Branch Name</label><input id="branchName" placeholder="Branch name"></div>
+      <div><label>Branch Nickname</label><input id="branchNick" placeholder="Nickname"></div>
+    </div>
+    <button class="light" onclick="addBranch()">+ Add Branch</button>
+    <div id="branches"></div>
+
+    <h3 style="margin-top:32px">Absent Alerts</h3>
+    <label>Alert after</label>
+    <select id="alertAfter">
+      <option>1 missed service</option>
+      <option>2 missed services</option>
+      <option>3 missed services</option>
+    </select>
+    <label>SMS Message</label>
+    <textarea id="sms" rows="3">Hello {name}, we missed you at {service}. We are praying for you.</textarea>
+    <label><input type="checkbox" checked style="width:auto"> Send SMS to member</label>
+    <label><input type="checkbox" checked style="width:auto"> Alert their shepherd</label>
+
+    <h3 style="margin-top:32px">Sign In</h3>
+    <label><input type="checkbox" checked style="width:auto"> Allow fingerprint</label>
+    <label><input type="checkbox" checked style="width:auto"> Allow face recognition</label>
+
+    <br><button onclick="saveSettings()">Save Settings</button>
+    <div id="loading">🐑 🐑 🐑 🧑🏾‍🌾<br><small>Loading...</small></div>
+    <p id="message"></p>
+  </div>
+</main>
+
+<script>
+let branches = [];
+
+function addBranch(){
+  const name = document.getElementById("branchName").value.trim();
+  const nick = document.getElementById("branchNick").value.trim();
+  if(!name){ alert("Enter the branch name first."); return; }
+
+  const label = nick ? name + " - " + nick : name;
+  branches.push(label);
+
+  const option = document.createElement("option");
+  option.text = label;
+  document.getElementById("branchSelect").add(option);
+
+  document.getElementById("branches").innerHTML =
+    branches.map(b => `<div class="branch"><b>${b}</b></div>`).join("");
+
+  document.getElementById("branchName").value = "";
+  document.getElementById("branchNick").value = "";
+}
+
+function saveSettings(){
+  document.getElementById("loading").style.display = "block";
+  setTimeout(function(){
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("message").textContent = "Settings saved.";
+  }, 1200);
+}
+</script>
+</body>
+</html>
