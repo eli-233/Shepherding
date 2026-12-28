@@ -66,12 +66,25 @@
 </main>
 
 <script>
-const absentMembers = [];
+let absentMembers = [];
 
 function checkAbsent(){
   document.getElementById("loading").style.display = "block";
   setTimeout(function(){
     document.getElementById("loading").style.display = "none";
+
+    const members = JSON.parse(localStorage.getItem("shepherding_members") || "[]");
+    const records = JSON.parse(localStorage.getItem("shepherding_attendance") || "[]");
+    const service = document.getElementById("service").value;
+
+    const serviceRecords = records.filter(r => r.service === service);
+    const latest = serviceRecords[serviceRecords.length - 1];
+    const presentNames = latest ? latest.present : [];
+
+    absentMembers = members
+      .filter(m => !presentNames.includes((m.known_name || m.first_name) + " " + m.last_name))
+      .map(m => ({...m, missed: 1}));
+
     showAbsent();
   }, 1500);
 }
