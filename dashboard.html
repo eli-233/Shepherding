@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shepherding Dashboard</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#12275a;display:flex}
+  .sidebar{width:240px;min-height:100vh;background:#0b2a6b;color:white;padding:24px;box-sizing:border-box}
+  .sidebar h1{margin:0;font-size:30px}.gold{color:#d4af37}
+  .sidebar a{display:block;color:white;text-decoration:none;padding:12px 0}
+  .main{flex:1;padding:28px}
+  .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .btn{background:#1450b4;color:white;border:0;padding:10px 14px;border-radius:9px;cursor:pointer}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:22px}
+  .card{background:white;padding:22px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .card b{font-size:34px;color:#1450b4}
+  .days{display:flex;gap:8px;margin-top:10px}
+  .day{width:42px;height:42px;border-radius:10px;background:white;display:flex;align-items:center;justify-content:center;font-weight:bold}
+  .on{background:#1450b4;color:white}
+  input,select{padding:12px;border:1px solid #c9d6f2;border-radius:10px}
+  #suggestions{background:white;border-radius:10px;margin-top:6px}
+  #suggestions div{padding:10px;border-bottom:1px solid #eef3ff}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <p>🐑 🧑🏾‍🌾</p>
+  <h1>Shepherd<span class="gold">i</span>ng</h1>
+  <p class="gold">━━━━ 🌿</p>
+  <p>Care for His people</p>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="#">Register Member</a>
+  <a href="#">Mark Attendance</a>
+  <a href="#">Absent Alerts</a>
+  <a href="#">Departments and Service Days</a>
+  <a href="#">Leaders and Access</a>
+  <a href="#">Settings</a>
+  <p>🏛️ 🏠 ⛪</p>
+</aside>
+
+<main class="main">
+  <div class="top">
+    <div>
+      <input id="search" placeholder="Search known, first or last name" oninput="suggest()">
+      <div id="suggestions"></div>
+    </div>
+    <div>
+      <select><option>Branch - Nickname</option></select>
+      <button class="btn">+ Add Leader</button>
+      <button class="btn">+ Register Member</button>
+    </div>
+  </div>
+
+  <h2>Good morning</h2>
+  <p>Your Mother Church<br>Branch - Nickname</p>
+
+  <div class="days">
+    <div class="day on">S</div><div class="day">M</div><div class="day">T</div>
+    <div class="day on">W</div><div class="day on">T</div><div class="day on">F</div><div class="day">S</div>
+  </div>
+  <p>Today's service: <b id="service">Select service</b></p>
+
+  <section class="cards">
+    <div class="card">Total Members<br><b>0</b></div>
+    <div class="card">Present Today<br><b>0</b></div>
+    <div class="card">Absent Today<br><b>0</b></div>
+    <div class="card">Needs Follow-Up<br><b>0</b></div>
+  </section>
+
+  <p style="margin-top:32px">Your Mother Church, Branch - Nickname</p>
+</main>
+
+<script>
+const members = [];
+function suggest(){
+  const text = document.getElementById("search").value.toLowerCase();
+  const box = document.getElementById("suggestions");
+  box.innerHTML = "";
+  if(!text) return;
+  members.filter(m =>
+    m.known_name.toLowerCase().startsWith(text) ||
+    m.first_name.toLowerCase().startsWith(text) ||
+    m.last_name.toLowerCase().startsWith(text)
+  ).forEach(m => {
+    box.innerHTML += "<div>" + (m.known_name || m.first_name) + " " + m.last_name + " - " + m.department + "</div>";
+  });
+}
+</script>
+</body>
+</html>
