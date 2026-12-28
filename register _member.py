@@ -1,48 +1,76 @@
 import csv
 import os
-from datetime import datetime
+import json
 
-FILE = "members.csv"
+MEMBERS_FILE = "members.csv"
+SETTINGS_FILE = "settings.json"
+
+FIELDS = [
+    "known_name", "first_name", "last_name", "other_names",
+    "phones", "invited_by", "department", "status",
+    "assigned_shepherd", "branch_name"
+]
+
+def load_departments():
+    if os.path.exists(SETTINGS_FILE):
+        with open(SETTINGS_FILE) as f:
+            return json.load(f).get("departments", [])
+    return ["Not Yet in a Department"]
 
 def register_member():
-    print("=== Shepherding: Register Member ===")
-    name = input("Full name: ").strip()
-    phone = input("Phone number: ").strip()
-    photo = input("Photo filename (e.g. ama.jpg): ").strip()
+    print("=== Register Member ===")
+    known_name = input("Known Name / Nickname (optional): ").strip()
+    first_name = input("First Name: ").strip()
+    last_name = input("Last Name: ").strip()
+    other_names = input("Other Names (optional): ").strip()
 
-    if not name:
-        print("Name is required.")
-        return
+    phones = []
+    phone = input("Mobile Number for SMS alerts: ").strip()
+    if phone:
+        phones.append(phone)
+    while input("Add another number? (y/n): ").strip().lower() == "y":
+        extra = input("Extra number: ").strip()
+        if extra:
+            phones.append(extra)
 
-    file_exists = os.path.exists(FILE)
+    invited_by = input("Invited By (optional): ").strip()
 
-    with open(FILE, "a", newline="") as f:
-        writer = csv.writer(f)
+    departments = load_departments()
+    print("\nDepartments:")
+    for i, dept in enumerate(departments, 1):
+        print(f"{i}. {dept}")
+    choice = input("Choose department number: ").strip()
+    department = departments[int(choice) - 1] if choice.isdigit() and 1 <= int(choice) <= len(departments) else "Not Yet in a Department"
+
+    print("\nStatus: 1. Member  2. Student  3. Visitor")
+    status_choice = input("Choose status number: ").strip()
+    status = {"1": "Member", "2": "Student", "3": "Visitor"}.get(status_choice, "Member")
+
+    assigned_shepherd = input("Assigned Shepherd (optional): ").strip()
+    branch_name = input("Branch Name (optional): ").strip()
+
+    display_name = known_name if known_name else first_name
+    row = {
+        "known_name": known_name,
+        "first_name": first_name,
+        "last_name": last_name,
+        "other_names": other_names,
+        "phones": ";".join(phones),
+        "invited_by": invited_by,
+        "department": department,
+        "status": status,
+        "assigned_shepherd": assigned_shepherd,
+        "branch_name": branch_name,
+    }
+
+    file_exists = os.path.exists(MEMBERS_FILE)
+    with open(MEMBERS_FILE, "a", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
         if not file_exists:
-            writer.writerow(["name", "phone", "photo", "registered_on"])
-        writer.writerow([name, phone, photo, datetime.now().date()])
+            writer.writeheader()
+        writer.writerow(row)
 
-    print(f"Registered {name} successfully.")
-
-def list_members():
-    if not os.path.exists(FILE):
-        print("No members registered yet.")
-        return
-
-    with open(FILE) as f:
-        reader = csv.DictReader(f)
-        print("\n=== Members ===")
-        for row in reader:
-            print(f"- {row['name']} | {row['phone']} | {row['photo']}")
+    print(f"\n{display_name} registered successfully as {status} in {department}.")
 
 if __name__ == "__main__":
-    print("1. Register member")
-    print("2. List members")
-    choice = input("Choose 1 or 2: ")
-
-    if choice == "1":
-        register_member()
-    elif choice == "2":
-        list_members()
-    else:
-        print("Invalid choice.")
+    register_member()
