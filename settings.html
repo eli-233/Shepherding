@@ -1,113 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Settings - Shepherding</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings</title>
 <style>
-  body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#12275a;display:flex}
-  .sidebar{width:240px;min-height:100vh;background:#0b2a6b;color:white;padding:24px;box-sizing:border-box}
-  .sidebar a{display:block;color:white;text-decoration:none;padding:12px 0}
-  .gold{color:#d4af37}.main{flex:1;padding:28px}
-  .box{background:white;padding:28px;border-radius:18px;max-width:860px}
-  label{font-weight:bold;display:block;margin-top:16px}
-  input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #c9d6f2;border-radius:10px;box-sizing:border-box}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  button{background:#1450b4;color:white;border:0;padding:12px 16px;border-radius:10px;cursor:pointer;margin-top:16px}
-  .light{background:white;color:#1450b4;border:1px solid #1450b4}
-  .branch{padding:14px;border:1px solid #e3ebff;border-radius:12px;margin-top:12px}
-  #loading{display:none;text-align:center;font-size:28px;margin-top:18px;animation:blink 1.2s infinite}
-  @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
+body{font-family:Arial,sans-serif;background:#f4f6f5;margin:0;padding:16px}
+.card{background:#fff;border-radius:16px;padding:18px;max-width:560px;margin:0 auto 16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+h2{margin:0 0 6px} p{color:#666;margin:0 0 14px}
+label{font-weight:bold;display:block;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#2e7d52;color:#fff;font-size:16px;margin-top:16px}
+button.light{background:#e8f3ec;color:#2e7d52}
+.days{display:flex;gap:8px;flex-wrap:wrap}
+.day{width:44px;height:44px;border-radius:50%;border:2px solid #2e7d52;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#2e7d52;cursor:pointer}
+.day.on{background:#2e7d52;color:#fff}
+.branch{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
+.branch span{color:#c0392b;cursor:pointer;font-weight:bold}
+#msg{text-align:center;color:#2e7d52;font-weight:bold;margin-top:12px}
 </style>
 </head>
 <body>
-<aside class="sidebar">
-  <h1>Shepherd<span class="gold">i</span>ng</h1>
-  <p class="gold">━━━━ 🌿</p>
-  <a href="dashboard.html">Dashboard</a>
-  <a href="register.html">Register Member</a>
-  <a href="attendance.html">Mark Attendance</a>
-  <a href="absent.html">Absent Alerts</a>
-  <a href="departments.html">Departments and Service Days</a>
-  <a href="leaders.html">Leaders and Access</a>
-  <a href="settings.html">Settings</a>
-</aside>
-
-<main class="main">
-  <div style="text-align:right">
-    <select style="width:auto" id="branchSelect"><option>Branch - Nickname</option></select>
-    <button onclick="location.href='leaders.html'">+ Add Leader</button>
-    <button onclick="location.href='register.html'">+ Register Member</button>
-  </div>
-
-  <h2>Settings</h2>
-
-  <div class="box">
-    <h3>Church</h3>
-    <label>Mother Church Name</label>
-    <input id="church" placeholder="Your mother church name">
-    <label>Church Logo</label>
-    <input type="file" accept="image/*">
-
-    <h3 style="margin-top:32px">Branches</h3>
-    <div class="row">
-      <div><label>Branch Name</label><input id="branchName" placeholder="Branch name"></div>
-      <div><label>Branch Nickname</label><input id="branchNick" placeholder="Nickname"></div>
-    </div>
-    <button class="light" onclick="addBranch()">+ Add Branch</button>
-    <div id="branches"></div>
-
-    <h3 style="margin-top:32px">Absent Alerts</h3>
-    <label>Alert after</label>
-    <select id="alertAfter">
-      <option>1 missed service</option>
-      <option>2 missed services</option>
-      <option>3 missed services</option>
-    </select>
-    <label>SMS Message</label>
-    <textarea id="sms" rows="3">Hello {name}, we missed you at {service}. We are praying for you.</textarea>
-    <label><input type="checkbox" checked style="width:auto"> Send SMS to member</label>
-    <label><input type="checkbox" checked style="width:auto"> Alert their shepherd</label>
-
-    <h3 style="margin-top:32px">Sign In</h3>
-    <label><input type="checkbox" checked style="width:auto"> Allow fingerprint</label>
-    <label><input type="checkbox" checked style="width:auto"> Allow face recognition</label>
-
-    <br><button onclick="saveSettings()">Save Settings</button>
-    <div id="loading">🐑 🐑 🐑 🧑🏾‍🌾<br><small>Loading...</small></div>
-    <p id="message"></p>
-  </div>
-</main>
-
+<div class="card">
+<h2>Church Settings</h2>
+<p>Set up your mother church, branches and service days.</p>
+<label>Mother Church</label>
+<input id="mother" placeholder="e.g. Grace Chapel">
+<label>Branch Name</label>
+<input id="branchName" placeholder="e.g. Osu Branch">
+<label>Branch Nickname</label>
+<input id="branchNick" placeholder="e.g. Osu">
+<button class="light" onclick="addBranch()">Add Branch</button>
+<div id="branches"></div>
+<label>Church Service Days</label>
+<p>Tap only the days your church actually meets.</p>
+<div class="days" id="days"></div>
+<div id="serviceNames"></div>
+<label>Absent Alert After</label>
+<select id="absent">
+<option value="1">1 missed service</option>
+<option value="2">2 missed services</option>
+<option value="3">3 missed services</option>
+<option value="4">4 missed services</option>
+</select>
+<button onclick="saveSettings()">Save Settings</button>
+<div id="msg"></div>
+<button class="light" onclick="location.href='dashboard.html'">Back to Dashboard</button>
+</div>
 <script>
-let branches = [];
-
+const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const letters=["S","M","T","W","T","F","S"];
+let s=JSON.parse(localStorage.getItem("shepherding_settings")||"{}");
+let branches=s.branches||[];
+let serviceDays=s.serviceDays||[];
+document.getElementById("mother").value=s.mother||"";
+document.getElementById("absent").value=s.absent||"2";
+function drawBranches(){
+document.getElementById("branches").innerHTML=branches.map((b,i)=>"<div class=\"branch\">"+b.name+" - "+b.nick+"<span onclick=\"removeBranch("+i+")\">Remove</span></div>").join("");
+}
 function addBranch(){
-  const name = document.getElementById("branchName").value.trim();
-  const nick = document.getElementById("branchNick").value.trim();
-  if(!name){ alert("Enter the branch name first."); return; }
-
-  const label = nick ? name + " - " + nick : name;
-  branches.push(label);
-
-  const option = document.createElement("option");
-  option.text = label;
-  document.getElementById("branchSelect").add(option);
-
-  document.getElementById("branches").innerHTML =
-    branches.map(b => `<div class="branch"><b>${b}</b></div>`).join("");
-
-  document.getElementById("branchName").value = "";
-  document.getElementById("branchNick").value = "";
+const name=document.getElementById("branchName").value.trim();
+const nick=document.getElementById("branchNick").value.trim();
+if(!name||!nick){alert("Enter branch name and nickname");return;}
+branches.push({name:name,nick:nick});
+document.getElementById("branchName").value="";
+document.getElementById("branchNick").value="";
+drawBranches();
 }
-
+function removeBranch(i){branches.splice(i,1);drawBranches();}
+function drawDays(){
+document.getElementById("days").innerHTML=letters.map((l,i)=>{
+const on=serviceDays.some(d=>d.day===i);
+return "<div class=\"day"+(on?" on":"")+"\" onclick=\"toggleDay("+i+")\">"+l+"</div>";
+}).join("");
+document.getElementById("serviceNames").innerHTML=serviceDays.slice().sort((a,b)=>a.day-b.day).map(d=>
+"<label>"+dayNames[d.day]+" Service Name</label><input value=\""+(d.name||"")+"\" placeholder=\"e.g. "+dayNames[d.day]+" Service\" onchange=\"setName("+d.day+",this.value)\">"
+).join("");
+}
+function toggleDay(i){
+if(serviceDays.some(d=>d.day===i)){serviceDays=serviceDays.filter(d=>d.day!==i);}
+else{serviceDays.push({day:i,name:dayNames[i]+" Service"});}
+drawDays();
+}
+function setName(day,val){serviceDays.find(d=>d.day===day).name=val;}
 function saveSettings(){
-  document.getElementById("loading").style.display = "block";
-  setTimeout(function(){
-    document.getElementById("loading").style.display = "none";
-    document.getElementById("message").textContent = "Settings saved.";
-  }, 1200);
+const data={mother:document.getElementById("mother").value.trim(),branches:branches,serviceDays:serviceDays,absent:document.getElementById("absent").value};
+localStorage.setItem("shepherding_settings",JSON.stringify(data));
+document.getElementById("msg").textContent="Settings saved.";
 }
+drawBranches();drawDays();
 </script>
 </body>
 </html>
