@@ -35,6 +35,7 @@ body{display:block;padding:20px;box-sizing:border-box}
 .box{background:rgba(255,255,255,.88)}
 }
 </style>
+<link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
 </head>
 <body>
 <div class="left">
@@ -51,33 +52,25 @@ body{display:block;padding:20px;box-sizing:border-box}
 <div class="right">
 <div class="box">
 <h2>Welcome back</h2>
-<p>Sign in to care for every member.</p>
+<p>Care for every member.</p>
 <label>Church</label>
 <input id="church" placeholder="e.g. Church Name">
 <label>Branch</label>
 <input id="branch" placeholder="e.g. Branch Name / Nickname">
-<label>Phone or Email</label>
-<input id="user" placeholder="Enter phone or email">
-<label>Password</label>
-<input id="pass" type="password" placeholder="Enter password">
-<button onclick="login()">Sign In</button>
+<button onclick="login()">Enter</button>
 <div id="msg"></div>
 <div class="small">New church? <a href="settings.html">Set up your church</a></div>
 </div>
 </div>
 <script>
-localStorage.setItem("shepherding_church",document.getElementById("church").value.trim());
-localStorage.setItem("shepherding_branch",document.getElementById("branch").value.trim());
+const $=id=>document.getElementById(id);
+$("church").value=localStorage.getItem("shepherding_church")||"";
+$("branch").value=localStorage.getItem("shepherding_branch")||"";
 function login(){
-const user=document.getElementById("user").value.trim();
-const pass=document.getElementById("pass").value.trim();
-if(!user||!pass){
-document.getElementById("msg").textContent="Enter your phone or email and password.";
-return;
-}
-localStorage.setItem("shepherding_branch",branchBox.value);
-location.href="dashboard.html";
-}
+if(!$("church").value.trim()){$("msg").textContent="Enter your church name.";return;}
+localStorage.setItem("shepherding_church",$("church").value.trim());
+localStorage.setItem("shepherding_branch",$("branch").value.trim());
+location.href="dashboard.html";}
 </script>
 </body>
 </html>

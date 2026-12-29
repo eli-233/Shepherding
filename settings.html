@@ -27,13 +27,15 @@ button.light{background:#e8eef5;color:#0b2a4a}
 #msg{text-align:center;color:#2e7d52;font-weight:bold;margin-top:12px}
 @media(max-width:700px){body{display:block}.sidebar{width:100%;min-height:0}.sidebar a{display:inline-block}}
 </style>
+<link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
+<style>img[src=""]{display:none!important}</style>
 </head>
 <body>
 <div class="sidebar">
 <img id="sideLogo" alt="Church logo">
 <h2>Shepherding</h2><p>Care for every member</p>
 <a href="dashboard.html">Dashboard</a>
-<a href="register.html">Attendance</a>
+<a href="attendance.html">Attendance</a><a href="absent.html">Absent Alerts</a>
 <a href="members.html">Members</a>
 <a href="departments.html">Departments</a>
 <a class="active" href="settings.html">Settings</a>

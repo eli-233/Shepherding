@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Members</title><style>
+:root{--primary:#0b2a4a;--accent:#d4a017}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f5;display:flex}
+.sidebar{width:210px;min-height:100vh;background:var(--primary);color:#fff;padding:24px 16px;box-sizing:border-box}
+.sidebar img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;box-sizing:border-box}
+.sidebar h2{color:var(--accent);margin:12px 0 4px}.sidebar p{color:#c9d6e3;font-size:13px;margin:0 0 24px}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:12px 10px;border-radius:10px;margin-bottom:6px}
+.sidebar a.active,.sidebar a:hover{background:rgba(255,255,255,.12)}
+.main{flex:1;padding:20px;max-width:960px}
+.hero{background:linear-gradient(135deg,var(--primary),#174a7c);color:#fff;border-radius:20px;padding:22px;margin-bottom:16px;display:flex;gap:18px;align-items:center}
+.hero img{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:18px;padding:8px;box-sizing:border-box}
+.hero h1{margin:0 0 6px}.hero p{margin:0;color:#dbe7f2}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+h3{margin:0 0 12px;color:var(--primary)}.muted{color:#666}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.day{width:44px;height:44px;border-radius:50%;border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;font-weight:bold;color:var(--primary)}
+.day.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#eef3f8;border-radius:14px;padding:16px;text-align:center}
+.stat b{font-size:28px;color:var(--primary);display:block}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.action{background:var(--primary);color:#fff;border-radius:14px;padding:18px;text-decoration:none;font-weight:bold;text-align:center}
+.action span{display:block;font-weight:normal;font-size:13px;color:#dbe7f2;margin-top:6px}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
+#suggestions div{padding:12px;border-bottom:1px solid #eee;cursor:pointer}
+.chip{display:inline-block;background:#eef3f8;color:var(--primary);border-radius:20px;padding:7px 12px;margin:0 6px 8px 0;font-weight:bold}
+@media(max-width:700px){body{display:block}.sidebar{width:100%;min-height:0}.sidebar a{display:inline-block}.hero{display:block}.hero img{margin-bottom:12px}}
+</style><link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
+<style>img[src=""]{display:none!important}</style>
+</head>
+<body><div class="sidebar">
+<img id="sideLogo" alt="Church logo">
+<h2>Shepherding</h2><p>Care for every member</p>
+<a href="dashboard.html">Dashboard</a>
+<a href="attendance.html">Attendance</a><a href="absent.html">Absent Alerts</a>
+<a href="members.html">Members</a>
+<a href="departments.html">Departments</a>
+<a href="settings.html">Settings</a>
+</div><div class="main"><div class="card"><h3>Members</h3><p><a href="register.html">+ Register Member</a></p>
+<input id="q" placeholder="Search by name" oninput="draw()"><div id="list"></div></div></div>
+<script>
+const all=JSON.parse(localStorage.getItem("shepherding_members")||"[]");
+const esc=t=>String(t||"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+function draw(){const t=document.getElementById("q").value.toLowerCase();
+document.getElementById("list").innerHTML=all.filter(m=>[m.known_name,m.first_name,m.last_name].some(n=>(n||"").toLowerCase().startsWith(t)))
+.map(m=>`<p><a href="member.html?id=${m.id}">${esc(m.first_name+" "+m.last_name)}</a> - ${esc(m.department)}</p>`).join("")||"<p>No members found.</p>";}
+draw();
+</script></body></html>

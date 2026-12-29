@@ -31,13 +31,15 @@ input{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;box-sizin
 .chip{display:inline-block;background:#eef3f8;color:var(--primary);border-radius:20px;padding:7px 12px;margin:0 6px 8px 0;font-weight:bold}
 @media(max-width:700px){body{display:block}.sidebar{width:100%;min-height:0}.sidebar a{display:inline-block}.hero{display:block}.hero img{margin-bottom:12px}}
 </style>
+<link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
+<style>img[src=""]{display:none!important}</style>
 </head>
 <body>
 <div class="sidebar">
 <img id="sideLogo" alt="Church logo">
 <h2>Shepherding</h2><p>Care for every member</p>
 <a class="active" href="dashboard.html">Dashboard</a>
-<a href="register.html">Attendance</a>
+<a href="attendance.html">Attendance</a><a href="absent.html">Absent Alerts</a>
 <a href="members.html">Members</a>
 <a href="departments.html">Departments</a>
 <a href="settings.html">Settings</a>
@@ -69,7 +71,7 @@ input{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;box-sizin
 <div class="card">
 <h3>Quick Actions</h3>
 <div class="actions">
-<a class="action" href="register.html">Take Attendance<span>Mark who is present</span></a>
+<a class="action" href="attendance.html">Take Attendance<span>Mark who is present</span></a>
 <a class="action" href="members.html">Members<span>Add and view members</span></a>
 <a class="action" href="departments.html">Departments<span>Meeting days and groups</span></a>
 <a class="action" href="settings.html">Customize<span>Logo, colors and services</span></a>

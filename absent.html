@@ -19,6 +19,7 @@
   #loading{display:none;text-align:center;font-size:28px;margin-top:18px;animation:blink 1.2s infinite}
   @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
 </style>
+<link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
 </head>
 <body>
 <aside class="sidebar">
@@ -66,60 +67,37 @@
 </main>
 
 <script>
-let absentMembers = [];
-
+const cfg=JSON.parse(localStorage.getItem("shepherding_settings")||"{}");
+if((cfg.serviceDays||[]).length) document.getElementById("service").innerHTML="";
+(cfg.serviceDays||[]).forEach(d=>document.getElementById("service").add(new Option(d.name||"Service")));
+const get=k=>JSON.parse(localStorage.getItem(k)||"[]");
+const esc=t=>String(t||"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const key=m=>(m.known_name||m.first_name)+" "+m.last_name;
+if(cfg.absent) document.getElementById("after").selectedIndex=Math.min(cfg.absent,3)-1;
+let found=[],last="",service="";
 function checkAbsent(){
-  document.getElementById("loading").style.display = "block";
-  setTimeout(function(){
-    document.getElementById("loading").style.display = "none";
-
-    const members = JSON.parse(localStorage.getItem("shepherding_members") || "[]");
-    const records = JSON.parse(localStorage.getItem("shepherding_attendance") || "[]");
-    const service = document.getElementById("service").value;
-
-    const serviceRecords = records.filter(r => r.service === service);
-    const latest = serviceRecords[serviceRecords.length - 1];
-    const presentNames = latest ? latest.present : [];
-
-    absentMembers = members
-      .filter(m => !presentNames.includes((m.known_name || m.first_name) + " " + m.last_name))
-      .map(m => ({...m, missed: 1}));
-
-    showAbsent();
-  }, 1500);
+  service=document.getElementById("service").value;
+  const need=document.getElementById("after").selectedIndex+1, byDate={};
+  get("shepherding_attendance").filter(r=>r.service===service).forEach(r=>byDate[r.date]=(byDate[r.date]||[]).concat(r.present));
+  const dates=Object.keys(byDate).sort().reverse(); last=dates[0];
+  const list=document.getElementById("list");
+  if(!last){list.innerHTML="<p>No attendance saved for this service yet.</p>";return;}
+  const done=get("shepherding_followups");
+  found=get("shepherding_members").map(m=>{let n=0;while(n<dates.length&&!byDate[dates[n]].includes(key(m)))n++;return {...m,missed:n};})
+    .filter(m=>m.missed>=need&&!done.some(f=>f.id===m.id&&f.service===service&&f.last===last));
+  list.innerHTML=found.length?found.map((m,i)=>`<div class="alert ${m.missed>=3?'urgent':''}"><b>${esc(key(m))}</b> - ${esc(m.department)}<br>
+  <small>Missed ${m.missed} service(s) - Shepherd: ${esc(m.shepherd)||'Not assigned'}</small><br>
+  <button onclick="sendSMS(${i})">Send SMS</button><button class="light" onclick="share(${i})">Share to Shepherd</button>
+  <button class="light" onclick="followed(${i})">Followed Up ✓</button></div>`).join(""):"<p>No one needs follow-up for this service.</p>";
 }
-
-function showAbsent(){
-  const list = document.getElementById("list");
-  list.innerHTML = "";
-
-  if(absentMembers.length === 0){
-    list.innerHTML = "<p>No absent alerts yet. Once attendance is saved, members who missed will appear here.</p>";
-    return;
-  }
-
-  absentMembers.forEach(m => {
-    const name = m.first_name + " " + m.last_name + (m.known_name && m.known_name !== m.first_name ? " (" + m.known_name + ")" : "");
-    list.innerHTML += `
-      <div class="alert ${m.missed >= 3 ? 'urgent' : ''}">
-        <b>${name}</b> - ${m.department}<br>
-        <small>Missed ${m.missed} service(s) - Shepherd: ${m.shepherd || 'Not assigned'}</small><br>
-        <button onclick="sendSMS('${name}')">Send SMS</button>
-        <button class="light" onclick="shareToShepherd('${name}')">Share to Shepherd</button>
-        <button class="light" onclick="markFollowedUp('${name}')">Followed Up ✓</button>
-      </div>`;
-  });
-}
-
-function sendSMS(name){
-  alert("SMS will be sent to " + name + " once SMS is connected.");
-}
-function shareToShepherd(name){
-  alert(name + " shared to their shepherd for follow-up.");
-}
-function markFollowedUp(name){
-  alert(name + " marked as followed up.");
-}
+function sendSMS(i){const m=found[i];if(!m.phone){alert("No phone number saved.");return;}
+  location.href="sms:"+m.phone+"?body="+encodeURIComponent("Hello "+(m.known_name||m.first_name)+", we missed you at church. We hope you are well.");}
+function share(i){const m=found[i];
+  const t="Please follow up on "+key(m)+" ("+m.department+"). Missed "+m.missed+" "+service+"(s). Phone: "+(m.phone||"none");
+  if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(t));}
+function followed(i){const report=prompt("Short report:");if(report===null)return;
+  const all=get("shepherding_followups");all.push({id:found[i].id,service,last,report,date:new Date().toISOString().slice(0,10)});
+  localStorage.setItem("shepherding_followups",JSON.stringify(all));checkAbsent();}
 </script>
 </body>
 </html>

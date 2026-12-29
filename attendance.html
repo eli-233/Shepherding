@@ -20,6 +20,7 @@
   #loading{display:none;text-align:center;font-size:28px;margin-top:18px;animation:blink 1.2s infinite}
   @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
 </style>
+<link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
 </head>
 <body>
 <aside class="sidebar">
@@ -74,6 +75,9 @@
 </main>
 
 <script>
+const cfg=JSON.parse(localStorage.getItem("shepherding_settings")||"{}");
+if((cfg.serviceDays||[]).length) document.getElementById("service").innerHTML="";
+(cfg.serviceDays||[]).forEach(d=>document.getElementById("service").add(new Option(d.name||"Service")));
 const members = JSON.parse(localStorage.getItem("shepherding_members") || "[]");
 let present = [];
 
