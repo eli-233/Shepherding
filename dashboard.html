@@ -1,107 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shepherding Dashboard</title>
 <style>
-  body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#12275a;display:flex}
-  .sidebar{width:240px;min-height:100vh;background:#0b2a6b;color:white;padding:24px;box-sizing:border-box}
-  .sidebar h1{margin:0;font-size:30px}.gold{color:#d4af37}
-  .sidebar a{display:block;color:white;text-decoration:none;padding:12px 0}
-  .main{flex:1;padding:28px}
-  .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .btn{background:#1450b4;color:white;border:0;padding:10px 14px;border-radius:9px;cursor:pointer}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:22px}
-  .card{background:white;padding:22px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
-  .card b{font-size:34px;color:#1450b4}
-  .days{display:flex;gap:8px;margin-top:10px}
-  .day{width:42px;height:42px;border-radius:10px;background:white;display:flex;align-items:center;justify-content:center;font-weight:bold}
-  .on{background:#1450b4;color:white}
-  input,select{padding:12px;border:1px solid #c9d6f2;border-radius:10px}
-  #suggestions{background:white;border-radius:10px;margin-top:6px}
-  #suggestions div{padding:10px;border-bottom:1px solid #eef3ff}
-  .card{position:relative}
-#suggestions{position:absolute;left:16px;right:16px;z-index:50;box-shadow:0 10px 24px rgba(0,0,0,.18)}
-#suggestions div{padding:12px;cursor:pointer;border-bottom:1px solid #eee}
-#suggestions div:hover{background:#eef6f1}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f5;display:flex}
+.sidebar{width:200px;min-height:100vh;background:#0b2a4a;color:#fff;padding:24px 16px;box-sizing:border-box}
+.sidebar h2{color:#d4a017;margin:0 0 4px}
+.sidebar p{color:#c9d6e3;font-size:13px;margin:0 0 24px}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:12px 10px;border-radius:10px;margin-bottom:6px}
+.sidebar a.active,.sidebar a:hover{background:rgba(255,255,255,.12)}
+.main{flex:1;padding:20px;max-width:900px}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+h1{margin:0 0 6px;color:#0b2a4a} h3{margin:0 0 12px;color:#0b2a4a}
+.muted{color:#666}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.day{width:44px;height:44px;border-radius:50%;border:2px solid #0b2a4a;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#0b2a4a}
+.day.on{background:#d4a017;border-color:#d4a017;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#eef3f8;border-radius:14px;padding:16px;text-align:center}
+.stat b{font-size:28px;color:#0b2a4a;display:block}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
+#suggestions div{padding:12px;border-bottom:1px solid #eee;cursor:pointer}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#0b2a4a;color:#fff;font-size:16px}
+@media(max-width:700px){body{display:block}.sidebar{width:100%;min-height:0}.sidebar a{display:inline-block}}
 </style>
 </head>
 <body>
-<aside class="sidebar">
-  <p>🐑 🧑🏾‍🌾</p>
-  <h1>Shepherd<span class="gold">i</span>ng</h1>
-  <p class="gold">━━━━ 🌿</p>
-  <p>Care for His people</p>
-  <a href="dashboard.html">Dashboard</a>
-  <a href="register.html">Register Member</a>
-  <a href="attendance.html">Mark Attendance</a>
-  <a href="absent.html">Absent Alerts</a>
-  <a href="departments.html">Departments and Service Days</a>
-  <a href="leaders.html">Leaders and Access</a>
-  <a href="settings.html">Settings</a>
-  <p>🏛️ 🏠 ⛪</p>
-</aside>
-
-<main class="main">
-  <div class="top">
-    <div>
-      <input id="search" placeholder="Search known, first or last name" oninput="suggest()">
-      <div id="suggestions"></div>
-    </div>
-    <div>
-      <select><option>Branch - Nickname</option></select>
-      <button class="btn" onclick="location.href='leaders.html'">+ Add Leader</button>
-      <button class="btn" onclick="goRegister()">+ Register Member</button>
-    </div>
-  </div>
-
-  <h2>Good morning</h2>
-  <p>Your Mother Church<br>Branch - Nickname</p>
-
-  <div class="days">
-    <div class="day on">S</div><div class="day">M</div><div class="day">T</div>
-    <div class="day on">W</div><div class="day on">T</div><div class="day on">F</div><div class="day">S</div>
-  </div>
-  <p>Today's service: <b id="service">Select service</b></p>
-
-  <section class="cards">
-        <div class="card">Total Members<br><b id="totalMembers">0</b></div>
-    <div class="card">Present Today<br><b id="presentToday">0</b></div>
-    <div class="card">Absent Today<br><b id="absentToday">0</b></div>
-    <div class="card">Needs Follow-Up<br><b id="needsFollowUp">0</b></div>
-  </section>
-
-  <p style="margin-top:32px">Your Mother Church, Branch - Nickname</p>
-</main>
-
+<div class="sidebar">
+<h2>Shepherding</h2>
+<p>Care for every member</p>
+<a class="active" href="dashboard.html">Dashboard</a>
+<a href="register.html">Attendance</a>
+<a href="members.html">Members</a>
+<a href="departments.html">Departments</a>
+<a href="settings.html">Settings</a>
+</div>
+<div class="main">
+<div class="card">
+<h1 id="churchName">Your Church</h1>
+<p class="muted" id="todayService">Loading service days...</p>
+<div class="days" id="days"></div>
+<p class="muted" id="serviceList"></p>
+</div>
+<div class="card">
+<h3>Overview</h3>
+<div class="stats">
+<div class="stat"><b id="totalMembers">0</b>Total Members</div>
+<div class="stat"><b id="presentToday">0</b>Present Last Service</div>
+<div class="stat"><b id="absentToday">0</b>Absent Last Service</div>
+<div class="stat"><b id="needsFollowUp">0</b>Needs a Shepherd</div>
+</div>
+</div>
+<div class="card">
+<h3>Find a Member</h3>
+<input id="search" placeholder="Start typing a name..." oninput="suggest()">
+<div id="suggestions"></div>
+</div>
+<button onclick="location.href='register.html'">Take Attendance</button>
+</div>
 <script>
-const members = JSON.parse(localStorage.getItem("shepherding_members") || "[]");
-const records = JSON.parse(localStorage.getItem("shepherding_attendance") || "[]");
-const latest = records[records.length - 1];
-const presentCount = latest ? latest.present.length : 0;
-
-document.getElementById("totalMembers").textContent = members.length;
-document.getElementById("presentToday").textContent = presentCount;
-document.getElementById("absentToday").textContent = Math.max(members.length - presentCount, 0);
-document.getElementById("needsFollowUp").textContent = members.filter(m => !m.shepherd).length;
+const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const letters=["S","M","T","W","T","F","S"];
+const settings=JSON.parse(localStorage.getItem("shepherding_settings")||"{}");
+const serviceDays=settings.serviceDays||[];
+document.getElementById("churchName").textContent=settings.mother||"Your Church";
+document.getElementById("days").innerHTML=letters.map((l,i)=>
+"<div class=\"day"+(serviceDays.some(d=>d.day===i)?" on":"")+"\">"+l+"</div>").join("");
+const today=new Date().getDay();
+const todays=serviceDays.find(d=>d.day===today);
+document.getElementById("todayService").textContent=!serviceDays.length
+?"No service days set yet. Go to Settings and tap your church's service days."
+:todays?"Today: "+(todays.name||dayNames[today]+" Service"):"No service today ("+dayNames[today]+").";
+document.getElementById("serviceList").textContent=serviceDays.slice().sort((a,b)=>a.day-b.day)
+.map(d=>dayNames[d.day]+": "+(d.name||"Service")).join("  •  ");
+const members=JSON.parse(localStorage.getItem("shepherding_members")||"[]");
+const records=JSON.parse(localStorage.getItem("shepherding_attendance")||"[]");
+const latest=records[records.length-1];
+const presentCount=latest?latest.present.length:0;
+document.getElementById("totalMembers").textContent=members.length;
+document.getElementById("presentToday").textContent=presentCount;
+document.getElementById("absentToday").textContent=Math.max(members.length-presentCount,0);
+document.getElementById("needsFollowUp").textContent=members.filter(m=>!m.shepherd).length;
 function suggest(){
-  const text = document.getElementById("search").value.toLowerCase();
-  const box = document.getElementById("suggestions");
-  box.innerHTML = "";
-  if(!text) return;
-  members.filter(m =>
-    (m.known_name || "").toLowerCase().startsWith(text) ||
-(m.first_name || "").toLowerCase().startsWith(text) ||
-(m.other_names || m.other_name || m.middle_name || "").toLowerCase().startsWith(text) ||
-(m.last_name || "").toLowerCase().startsWith(text)
-  ).forEach(m => {
-box.innerHTML += "<div onclick=\"location.href='member.html?id=" + (m.id || members.indexOf(m)) + "'\">" + m.first_name + " " + m.last_name + (m.other_names ? " " + m.other_names : "") + (m.known_name ? " (" + m.known_name + ")" : "") + " - " + (m.department || "No department") + "</div>";
-            });
-}
-  function goRegister(){
-  document.body.style.opacity = "0.4";
-  setTimeout(function(){ window.location.href = "register.html"; }, 900);
+const text=document.getElementById("search").value.toLowerCase();
+const box=document.getElementById("suggestions");
+box.innerHTML="";
+if(!text)return;
+members.filter(m=>
+(m.known_name||"").toLowerCase().startsWith(text)||
+(m.first_name||"").toLowerCase().startsWith(text)||
+(m.other_names||m.other_name||m.middle_name||"").toLowerCase().startsWith(text)||
+(m.last_name||"").toLowerCase().startsWith(text)
+).forEach(m=>{
+box.innerHTML+="<div onclick=\"location.href='member.html?id="+(m.id||members.indexOf(m))+"'\">"+[m.first_name,m.other_names||m.middle_name,m.last_name].filter(Boolean).join(" ")+"</div>";
+});
 }
 </script>
 </body>
