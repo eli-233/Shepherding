@@ -1,114 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Departments and Service Days - Shepherding</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Departments</title>
 <style>
-  body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#12275a;display:flex}
-  .sidebar{width:240px;min-height:100vh;background:#0b2a6b;color:white;padding:24px;box-sizing:border-box}
-  .sidebar a{display:block;color:white;text-decoration:none;padding:12px 0}
-  .gold{color:#d4af37}.main{flex:1;padding:28px}
-  .box{background:white;padding:28px;border-radius:18px;max-width:860px}
-  label{font-weight:bold;display:block;margin-top:16px}
-  input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #c9d6f2;border-radius:10px;box-sizing:border-box}
-  button{background:#1450b4;color:white;border:0;padding:12px 16px;border-radius:10px;cursor:pointer;margin-top:16px}
-  .light{background:white;color:#1450b4;border:1px solid #1450b4}
-  .days{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  .day{width:46px;height:46px;border-radius:11px;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-weight:bold;cursor:pointer;border:1px solid #c9d6f2}
-  .on{background:#1450b4;color:white}
-  .dept{padding:16px;border:1px solid #e3ebff;border-radius:14px;margin-top:14px}
-  #loading{display:none;text-align:center;font-size:28px;margin-top:18px;animation:blink 1.2s infinite}
-  @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
+body{font-family:Arial,sans-serif;background:#f4f6f5;margin:0;padding:16px}
+.card{background:#fff;border-radius:16px;padding:18px;max-width:560px;margin:0 auto 16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+h2{margin:0 0 6px} p{color:#666;margin:0 0 14px}
+label{font-weight:bold;display:block;margin:14px 0 6px}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#2e7d52;color:#fff;font-size:16px;margin-top:16px}
+button.light{background:#e8f3ec;color:#2e7d52}
+.days{display:flex;gap:8px;flex-wrap:wrap}
+.day{width:44px;height:44px;border-radius:50%;border:2px solid #2e7d52;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#2e7d52;cursor:pointer}
+.day.on{background:#2e7d52;color:#fff}
+.dept{padding:12px 0;border-bottom:1px solid #eee}
+.dept span{color:#c0392b;cursor:pointer;font-weight:bold;float:right}
+.dept small{color:#666}
+#msg{text-align:center;color:#2e7d52;font-weight:bold;margin-top:12px}
 </style>
 </head>
 <body>
-<aside class="sidebar">
-  <h1>Shepherd<span class="gold">i</span>ng</h1>
-  <p class="gold">━━━━ 🌿</p>
-  <a href="dashboard.html">Dashboard</a>
-  <a href="register.html">Register Member</a>
-  <a href="attendance.html">Mark Attendance</a>
-  <a href="absent.html">Absent Alerts</a>
-  <a href="departments.html">Departments and Service Days</a>
-  <a href="leaders.html">Leaders and Access</a>
-  <a href="settings.html">Settings</a>
-</aside>
-
-<main class="main">
-  <div style="text-align:right">
-    <select style="width:auto"><option>Branch - Nickname</option></select>
-    <button onclick="location.href='leaders.html'">+ Add Leader</button>
-    <button onclick="location.href='register.html'">+ Register Member</button>
-  </div>
-
-  <h2>Departments and Service Days</h2>
-  <p>Tap the days each department normally meets. Absent alerts will use these days.</p>
-
-  <div class="box">
-    <label>Department</label>
-    <select id="department">
-      <option>Media</option><option>Choir</option><option>Ushering</option>
-      <option>Protocol</option><option>Prayer</option>
-      <option>Evangelism / Follow-Up</option><option>Children</option>
-      <option>Youth</option><option>Men</option><option>Women</option>
-      <option>Sanctuary / Cleaning</option><option>Technical / Sound</option>
-      <option>Drama</option><option>Dance</option><option>Hospitality</option>
-      <option>Security</option><option>Not Yet in a Department</option>
-    </select>
-    <button class="light" onclick="addDepartment()">+ Add Department</button>
-
-    <label>Service Days</label>
-    <div class="days" id="days"></div>
-
-    <label>Main Service Name</label>
-    <input id="serviceName" placeholder="Example: Morning Service">
-
-    <button onclick="saveDepartment()">Save Department</button>
-    <div id="loading">🐑 🐑 🐑 🧑🏾‍🌾<br><small>Loading...</small></div>
-    <div id="list"></div>
-  </div>
-</main>
-
+<div class="card">
+<h2>Departments</h2>
+<p>Add each department and the days it meets.</p>
+<label>Department Name</label>
+<input id="deptName" placeholder="e.g. Media">
+<label>Meeting Days</label>
+<div class="days" id="days"></div>
+<button onclick="saveDepartment()">Save Department</button>
+<div id="msg"></div>
+</div>
+<div class="card">
+<h2>Saved Departments</h2>
+<div id="list"></div>
+<button class="light" onclick="location.href='dashboard.html'">Back to Dashboard</button>
+</div>
 <script>
-const dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-const dayLetters = ["S","M","T","W","T","F","S"];
-let selected = [0];
-let saved = [];
-
+const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const letters=["S","M","T","W","T","F","S"];
+let selected=[];
+let departments=JSON.parse(localStorage.getItem("shepherding_departments")||"[]");
 function drawDays(){
-  const box = document.getElementById("days");
-  box.innerHTML = "";
-  dayLetters.forEach((letter, i) => {
-    box.innerHTML += `<div class="day ${selected.includes(i) ? 'on' : ''}" onclick="toggleDay(${i})" title="${dayNames[i]}">${letter}</div>`;
-  });
+document.getElementById("days").innerHTML=letters.map((l,i)=>
+"<div class=\"day"+(selected.includes(i)?" on":"")+"\" onclick=\"toggleDay("+i+")\">"+l+"</div>").join("");
 }
 function toggleDay(i){
-  selected = selected.includes(i) ? selected.filter(d => d !== i) : [...selected, i];
-  drawDays();
+selected=selected.includes(i)?selected.filter(d=>d!==i):selected.concat(i);
+drawDays();
 }
-function addDepartment(){
-  const name = prompt("New department name:");
-  if(name){
-    const option = document.createElement("option");
-    option.text = name;
-    document.getElementById("department").add(option);
-    document.getElementById("department").value = name;
-  }
+function drawList(){
+document.getElementById("list").innerHTML=departments.length?departments.map((d,i)=>
+"<div class=\"dept\"><b>"+d.name+"</b><span onclick=\"removeDept("+i+")\">Remove</span><br><small>"+(d.days.length?d.days.slice().sort().map(x=>dayNames[x]).join(", "):"No meeting days set")+"</small></div>").join("")
+:"<p>No departments saved yet.</p>";
 }
 function saveDepartment(){
-  document.getElementById("loading").style.display = "block";
-  setTimeout(function(){
-    document.getElementById("loading").style.display = "none";
-    const dept = document.getElementById("department").value;
-    const days = selected.sort().map(d => dayNames[d]).join(", ");
-    saved.push({dept, days, service: document.getElementById("serviceName").value});
-    document.getElementById("list").innerHTML = saved.map(s =>
-      `<div class="dept"><b>${s.dept}</b><br><small>${s.days}${s.service ? ' - ' + s.service : ''}</small></div>`
-    ).join("");
-  }, 1200);
+const name=document.getElementById("deptName").value.trim();
+if(!name){alert("Enter department name");return;}
+if(departments.some(d=>d.name.toLowerCase()===name.toLowerCase())){alert("That department already exists");return;}
+departments.push({name:name,days:selected});
+localStorage.setItem("shepherding_departments",JSON.stringify(departments));
+document.getElementById("deptName").value="";
+selected=[];drawDays();drawList();
+document.getElementById("msg").textContent="Department saved.";
 }
-drawDays();
+function removeDept(i){
+departments.splice(i,1);
+localStorage.setItem("shepherding_departments",JSON.stringify(departments));
+drawList();
+}
+drawDays();drawList();
 </script>
 </body>
 </html>
