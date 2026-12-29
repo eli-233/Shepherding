@@ -110,8 +110,8 @@
 </main>
 
 <script>
-let leaders = [];
-
+let leaders = JSON.parse(localStorage.getItem("shepherding_leaders") || "[]");
+function saveLeaders(){ localStorage.setItem("shepherding_leaders", JSON.stringify(leaders)); }
 function addLeader(){
   const name = document.getElementById("name").value.trim();
   if(!name){ alert("Enter the leader's name first."); return; }
@@ -122,8 +122,13 @@ function addLeader(){
       title: document.getElementById("title").value,
       name: name,
       department: document.getElementById("department").value,
-      access: document.getElementById("access").value
+      access: document.getElementById("access").value,
+      phone: document.getElementById("phone").value.trim(),
+canRegister: document.getElementById("canRegister").checked,
+canAttendance: document.getElementById("canAttendance").checked,
+canAlerts: document.getElementById("canAlerts").checked
     });
+    saveLeaders();
     drawLeaders();
     document.getElementById("name").value = "";
   }, 1200);
@@ -169,9 +174,11 @@ function changeShepherd(){
 function removeLeader(i){
   if(confirm("Remove " + leaders[i].title + " " + leaders[i].name + " as a shepherd? Their members will go to Needs a Shepherd.")){
     leaders.splice(i, 1);
+    saveLeaders();
     drawLeaders();
   }
 }
+  drawLeaders();
 </script>
 </body>
 </html>
