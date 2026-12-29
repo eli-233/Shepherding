@@ -284,3 +284,14 @@ a {
 [hidden] {
   display: none !important;
 }
+
+/* Field icons */
+.field { position: relative; display: block; }
+.field .icon { position: absolute; inset-inline-start: 12px; top: 0; bottom: 7px; margin: auto; width: 20px; height: 20px; fill: none; stroke: var(--b); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.field .f { padding-inline-start: 42px; }
+.top .field .icon { bottom: 0; inset-inline-start: 8px; width: 17px; height: 17px; }
+.top .field select { padding-inline-start: 30px; }
+.pw button { right: auto; inset-inline-end: 6px; }
+[data-t="signin"]::after { content: " →"; }
+[dir="rtl"] [data-t="signin"]::after { content: " ←"; }
+.top span.field { border: 0; background: none; padding: 0; }
