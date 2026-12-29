@@ -190,6 +190,17 @@ function removeLeader(i){
   }
 }
   drawLeaders();
+  let memberList = document.createElement("datalist");
+memberList.id = "memberNames";
+document.body.appendChild(memberList);
+let memberInput = document.getElementById("changeMember");
+memberInput.setAttribute("list", "memberNames");
+let allMembers = JSON.parse(localStorage.getItem("shepherding_members") || "[]");
+memberList.innerHTML = allMembers.map(m => '<option value="' + ((m.known_name || m.first_name || "") + " " + (m.last_name || "")).trim() + '">').join("");
+memberInput.addEventListener("input", function(){
+  let f = allMembers.find(m => ((m.known_name || "") + " " + (m.first_name || "") + " " + (m.last_name || "")).toLowerCase().includes(memberInput.value.toLowerCase()));
+  if(f && memberInput.value) document.getElementById("currentShepherd").value = f.shepherd || "No shepherd yet";
+});
 </script>
 </body>
 </html>
