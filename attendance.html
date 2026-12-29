@@ -101,10 +101,11 @@ function showMembers(){
     m.last_name.toLowerCase().startsWith(text)
   ).forEach(m => {
     const name = (m.known_name || m.first_name) + " " + m.last_name;
+    const displayName = m.first_name + " " + m.last_name + (m.known_name && m.known_name !== m.first_name ? " (" + m.known_name + ")" : "");
     const isPresent = present.includes(name);
     list.innerHTML += `
       <div class="member ${isPresent ? 'present' : ''}">
-        <span><b>${name}</b><br><small>${m.department}</small></span>
+        <span><b>${displayName}</b><br><small>${m.department}</small></span>
         <button onclick="togglePresent('${name}')">${isPresent ? 'Present ✓' : 'Mark Present'}</button>
       </div>`;
   });
