@@ -135,6 +135,7 @@ function saveMember(){
     document.getElementById("loading").style.display="none";
 
     const member = {
+      id: Date.now(),
       known_name: document.getElementById("known").value.trim(),
       first_name: first,
       last_name: last,
