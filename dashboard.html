@@ -21,6 +21,10 @@
   input,select{padding:12px;border:1px solid #c9d6f2;border-radius:10px}
   #suggestions{background:white;border-radius:10px;margin-top:6px}
   #suggestions div{padding:10px;border-bottom:1px solid #eef3ff}
+  .card{position:relative}
+#suggestions{position:absolute;left:16px;right:16px;z-index:50;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+#suggestions div{padding:12px;cursor:pointer;border-bottom:1px solid #eee}
+#suggestions div:hover{background:#eef6f1}
 </style>
 </head>
 <body>
@@ -87,12 +91,13 @@ function suggest(){
   box.innerHTML = "";
   if(!text) return;
   members.filter(m =>
-    m.known_name.toLowerCase().startsWith(text) ||
-    m.first_name.toLowerCase().startsWith(text) ||
-    m.last_name.toLowerCase().startsWith(text)
+    (m.known_name || "").toLowerCase().startsWith(text) ||
+(m.first_name || "").toLowerCase().startsWith(text) ||
+(m.other_names || m.other_name || m.middle_name || "").toLowerCase().startsWith(text) ||
+(m.last_name || "").toLowerCase().startsWith(text)
   ).forEach(m => {
-    box.innerHTML += "<div>" + (m.known_name || m.first_name) + " " + m.last_name + " - " + m.department + "</div>";
-  });
+box.innerHTML += "<div onclick=\"location.href='member.html?id=" + m.id + "'\">" + m.first_name + " " + m.last_name + ((m.other_names || m.other_name || m.middle_name) ? " " + (m.other_names || m.other_name || m.middle_name) : "") + (m.known_name ? " (" + m.known_name + ")" : "") + " - " + (m.department || "No department") + "</div>";}
+            });
 }
   function goRegister(){
   document.body.style.opacity = "0.4";
