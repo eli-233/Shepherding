@@ -42,7 +42,8 @@
   <h2>Register Member</h2>
   <div class="box">
     <label>Photo</label>
-    <input type="file" accept="image/*">
+    <input type="file" id="photo" accept="image/*" onchange="previewPhoto(event)">
+<img id="photoPreview" style="display:none;width:140px;height:140px;object-fit:cover;border-radius:50%;margin-top:10px;border:3px solid #1e40af">
     <label><input type="checkbox" style="width:auto"> Consent for face recognition</label>
 
     <div class="row">
@@ -61,14 +62,14 @@
     <input id="invited">
 
     <label>Department</label>
-    <select id="department">
+    <option>Not Yet in a Department</option>
       <option>Media</option><option>Choir</option><option>Ushering</option>
       <option>Protocol</option><option>Prayer</option>
       <option>Evangelism / Follow-Up</option><option>Children</option>
       <option>Youth</option><option>Men</option><option>Women</option>
       <option>Sanctuary / Cleaning</option><option>Technical / Sound</option>
       <option>Drama</option><option>Dance</option><option>Hospitality</option>
-      <option>Security</option><option>Not Yet in a Department</option>
+      <option>Security</option>
     </select>
     <button class="light" onclick="addDepartment()">+ Add Department</button>
 
@@ -101,6 +102,27 @@ function addDepartment(){
     document.getElementById("department").add(option);
     document.getElementById("department").value=name;
   }
+}let photoData="";
+function previewPhoto(event){
+  const file=event.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const img=new Image();
+    img.onload=function(){
+      const canvas=document.createElement("canvas");
+      const scale=Math.min(400/img.width,400/img.height,1);
+      canvas.width=img.width*scale;
+      canvas.height=img.height*scale;
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+      photoData=canvas.toDataURL("image/jpeg",0.8);
+      const preview=document.getElementById("photoPreview");
+      preview.src=photoData;
+      preview.style.display="block";
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
 }
 function saveMember(){
   const first = document.getElementById("first").value.trim();
@@ -117,6 +139,7 @@ function saveMember(){
       last_name: last,
       other_names: document.getElementById("other").value.trim(),
       phone: document.getElementById("phone1").value.trim(),
+      photo: photoData,
       invited_by: document.getElementById("invited").value.trim(),
       department: document.getElementById("department").value,
       status: document.getElementById("status").value,
