@@ -173,6 +173,11 @@ function changeShepherd(){
     ? member + " now has no shepherd and is in Needs a Shepherd."
     : member + " moved" + (current ? " from " + current : "") + " to " + next + ".";
   if(confirm(message + " Continue?")){
+    let members = JSON.parse(localStorage.getItem("shepherding_members") || "[]");
+let found = members.find(m => ((m.known_name || "") + " " + (m.first_name || "") + " " + (m.last_name || "")).toLowerCase().includes(member.toLowerCase()));
+if(!found){ alert("Member not found. Check the spelling."); return; }
+found.shepherd = next === "none" ? "" : next;
+localStorage.setItem("shepherding_members", JSON.stringify(members));
     document.getElementById("changeMessage").textContent = message;
   }
 }
