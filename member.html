@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member Profile</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f5;margin:0;padding:16px}
+.card{background:#fff;border-radius:16px;padding:20px;max-width:520px;margin:auto;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+img{width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:auto;background:#ddd}
+h2{text-align:center;margin:14px 0 4px}
+.dept{text-align:center;color:#2e7d52;font-weight:bold;margin-bottom:18px}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}
+.row b{color:#555}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#2e7d52;color:#fff;font-size:16px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="card" id="profile">Loading...</div>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const members = JSON.parse(localStorage.getItem("shepherding_members") || "[]");
+const m = members.find(x => String(x.id) === String(id)) || members[Number(id)];
+if (!m) {
+  document.getElementById("profile").innerHTML = "<h2>Member not found</h2><button onclick=\"location.href='dashboard.html'\">Back to Dashboard</button>";
+} else {
+  const name = m.first_name + " " + m.last_name + (m.other_names ? " " + m.other_names : "") + (m.known_name ? " (" + m.known_name + ")" : "");
+  document.getElementById("profile").innerHTML =
+    (m.photo ? "<img src=\"" + m.photo + "\">" : "<img>") +
+    "<h2>" + name + "</h2>" +
+    "<div class=\"dept\">" + (m.department || "No department") + "</div>" +
+    "<div class=\"row\"><b>Phone</b><span>" + (m.phone || "-") + "</span></div>" +
+    "<div class=\"row\"><b>Status</b><span>" + (m.status || "-") + "</span></div>" +
+    "<div class=\"row\"><b>Shepherd</b><span>" + (m.shepherd || "-") + "</span></div>" +
+    "<div class=\"row\"><b>Invited by</b><span>" + (m.invited_by || "-") + "</span></div>" +
+    "<button onclick=\"location.href='dashboard.html'\">Back to Dashboard</button>";
+}
+</script>
+</body>
+</html>
