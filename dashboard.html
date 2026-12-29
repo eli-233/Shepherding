@@ -96,7 +96,7 @@ function suggest(){
 (m.other_names || m.other_name || m.middle_name || "").toLowerCase().startsWith(text) ||
 (m.last_name || "").toLowerCase().startsWith(text)
   ).forEach(m => {
-box.innerHTML += "<div onclick=\"location.href='member.html?id=" + m.id + "'\">" + m.first_name + " " + m.last_name + ((m.other_names || m.other_name || m.middle_name) ? " " + (m.other_names || m.other_name || m.middle_name) : "") + (m.known_name ? " (" + m.known_name + ")" : "") + " - " + (m.department || "No department") + "</div>";}
+box.innerHTML += "<div onclick=\"location.href='member.html?id=" + (m.id || members.indexOf(m)) + "'\">" + m.first_name + " " + m.last_name + (m.other_names ? " " + m.other_names : "") + (m.known_name ? " (" + m.known_name + ")" : "") + " - " + (m.department || "No department") + "</div>";
             });
 }
   function goRegister(){
