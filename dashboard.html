@@ -4,32 +4,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shepherding Dashboard</title>
 <style>
+:root{--primary:#0b2a4a;--accent:#d4a017}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f6f5;display:flex}
-.sidebar{width:200px;min-height:100vh;background:#0b2a4a;color:#fff;padding:24px 16px;box-sizing:border-box}
-.sidebar h2{color:#d4a017;margin:0 0 4px}
-.sidebar p{color:#c9d6e3;font-size:13px;margin:0 0 24px}
+.sidebar{width:210px;min-height:100vh;background:var(--primary);color:#fff;padding:24px 16px;box-sizing:border-box}
+.sidebar img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;box-sizing:border-box}
+.sidebar h2{color:var(--accent);margin:12px 0 4px}.sidebar p{color:#c9d6e3;font-size:13px;margin:0 0 24px}
 .sidebar a{display:block;color:#fff;text-decoration:none;padding:12px 10px;border-radius:10px;margin-bottom:6px}
 .sidebar a.active,.sidebar a:hover{background:rgba(255,255,255,.12)}
-.main{flex:1;padding:20px;max-width:900px}
+.main{flex:1;padding:20px;max-width:960px}
+.hero{background:linear-gradient(135deg,var(--primary),#174a7c);color:#fff;border-radius:20px;padding:22px;margin-bottom:16px;display:flex;gap:18px;align-items:center}
+.hero img{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:18px;padding:8px;box-sizing:border-box}
+.hero h1{margin:0 0 6px}.hero p{margin:0;color:#dbe7f2}
 .card{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-h1{margin:0 0 6px;color:#0b2a4a} h3{margin:0 0 12px;color:#0b2a4a}
-.muted{color:#666}
+h3{margin:0 0 12px;color:var(--primary)}.muted{color:#666}
 .days{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.day{width:44px;height:44px;border-radius:50%;border:2px solid #0b2a4a;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#0b2a4a}
-.day.on{background:#d4a017;border-color:#d4a017;color:#fff}
+.day{width:44px;height:44px;border-radius:50%;border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;font-weight:bold;color:var(--primary)}
+.day.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .stat{background:#eef3f8;border-radius:14px;padding:16px;text-align:center}
-.stat b{font-size:28px;color:#0b2a4a;display:block}
+.stat b{font-size:28px;color:var(--primary);display:block}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.action{background:var(--primary);color:#fff;border-radius:14px;padding:18px;text-decoration:none;font-weight:bold;text-align:center}
+.action span{display:block;font-weight:normal;font-size:13px;color:#dbe7f2;margin-top:6px}
 input{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
 #suggestions div{padding:12px;border-bottom:1px solid #eee;cursor:pointer}
-button{width:100%;padding:14px;border:0;border-radius:12px;background:#0b2a4a;color:#fff;font-size:16px}
-@media(max-width:700px){body{display:block}.sidebar{width:100%;min-height:0}.sidebar a{display:inline-block}}
+.chip{display:inline-block;background:#eef3f8;color:var(--primary);border-radius:20px;padding:7px 12px;margin:0 6px 8px 0;font-weight:bold}
+@media(max-width:700px){body{display:block}.sidebar{width:100%;min-height:0}.sidebar a{display:inline-block}.hero{display:block}.hero img{margin-bottom:12px}}
 </style>
 </head>
 <body>
 <div class="sidebar">
-<h2>Shepherding</h2>
-<p>Care for every member</p>
+<img id="sideLogo" alt="Church logo">
+<h2>Shepherding</h2><p>Care for every member</p>
 <a class="active" href="dashboard.html">Dashboard</a>
 <a href="register.html">Attendance</a>
 <a href="members.html">Members</a>
@@ -37,11 +43,18 @@ button{width:100%;padding:14px;border:0;border-radius:12px;background:#0b2a4a;co
 <a href="settings.html">Settings</a>
 </div>
 <div class="main">
-<div class="card">
+<div class="hero">
+<img id="heroLogo" alt="Church logo">
+<div>
 <h1 id="churchName">Your Church</h1>
-<p class="muted" id="todayService">Loading service days...</p>
+<p id="todayService">Loading service days...</p>
+</div>
+</div>
+<div class="card">
+<h3>Service Days</h3>
 <div class="days" id="days"></div>
 <p class="muted" id="serviceList"></p>
+<div id="branches"></div>
 </div>
 <div class="card">
 <h3>Overview</h3>
@@ -50,6 +63,16 @@ button{width:100%;padding:14px;border:0;border-radius:12px;background:#0b2a4a;co
 <div class="stat"><b id="presentToday">0</b>Present Last Service</div>
 <div class="stat"><b id="absentToday">0</b>Absent Last Service</div>
 <div class="stat"><b id="needsFollowUp">0</b>Needs a Shepherd</div>
+<div class="stat"><b id="totalDepartments">0</b>Departments</div>
+</div>
+</div>
+<div class="card">
+<h3>Quick Actions</h3>
+<div class="actions">
+<a class="action" href="register.html">Take Attendance<span>Mark who is present</span></a>
+<a class="action" href="members.html">Members<span>Add and view members</span></a>
+<a class="action" href="departments.html">Departments<span>Meeting days and groups</span></a>
+<a class="action" href="settings.html">Customize<span>Logo, colors and services</span></a>
 </div>
 </div>
 <div class="card">
@@ -57,44 +80,43 @@ button{width:100%;padding:14px;border:0;border-radius:12px;background:#0b2a4a;co
 <input id="search" placeholder="Start typing a name..." oninput="suggest()">
 <div id="suggestions"></div>
 </div>
-<button onclick="location.href='register.html'">Take Attendance</button>
 </div>
 <script>
 const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const letters=["S","M","T","W","T","F","S"];
 const settings=JSON.parse(localStorage.getItem("shepherding_settings")||"{}");
 const serviceDays=settings.serviceDays||[];
+if(settings.primary)document.documentElement.style.setProperty("--primary",settings.primary);
+if(settings.accent)document.documentElement.style.setProperty("--accent",settings.accent);
 document.getElementById("churchName").textContent=settings.mother||"Your Church";
-document.getElementById("days").innerHTML=letters.map((l,i)=>
-"<div class=\"day"+(serviceDays.some(d=>d.day===i)?" on":"")+"\">"+l+"</div>").join("");
-const today=new Date().getDay();
-const todays=serviceDays.find(d=>d.day===today);
+document.getElementById("sideLogo").src=settings.logo||"";
+document.getElementById("heroLogo").src=settings.logo||"";
+document.getElementById("days").innerHTML=letters.map((l,i)=>"<div class=\"day"+(serviceDays.some(d=>d.day===i)?" on":"")+"\">"+l+"</div>").join("");
+const today=new Date().getDay(),todays=serviceDays.find(d=>d.day===today);
 document.getElementById("todayService").textContent=!serviceDays.length
 ?"No service days set yet. Go to Settings and tap your church's service days."
 :todays?"Today: "+(todays.name||dayNames[today]+" Service"):"No service today ("+dayNames[today]+").";
 document.getElementById("serviceList").textContent=serviceDays.slice().sort((a,b)=>a.day-b.day)
 .map(d=>dayNames[d.day]+": "+(d.name||"Service")).join("  •  ");
+document.getElementById("branches").innerHTML=(settings.branches||[]).map(b=>"<span class=\"chip\">"+b.nick+"</span>").join("");
 const members=JSON.parse(localStorage.getItem("shepherding_members")||"[]");
 const records=JSON.parse(localStorage.getItem("shepherding_attendance")||"[]");
-const latest=records[records.length-1];
-const presentCount=latest?latest.present.length:0;
+const departments=JSON.parse(localStorage.getItem("shepherding_departments")||"[]");
+const latest=records[records.length-1],presentCount=latest?latest.present.length:0;
 document.getElementById("totalMembers").textContent=members.length;
 document.getElementById("presentToday").textContent=presentCount;
 document.getElementById("absentToday").textContent=Math.max(members.length-presentCount,0);
 document.getElementById("needsFollowUp").textContent=members.filter(m=>!m.shepherd).length;
+document.getElementById("totalDepartments").textContent=departments.length;
 function suggest(){
-const text=document.getElementById("search").value.toLowerCase();
-const box=document.getElementById("suggestions");
-box.innerHTML="";
-if(!text)return;
-members.filter(m=>
-(m.known_name||"").toLowerCase().startsWith(text)||
+const text=document.getElementById("search").value.toLowerCase(),box=document.getElementById("suggestions");
+box.innerHTML="";if(!text)return;
+members.filter(m=>(m.known_name||"").toLowerCase().startsWith(text)||
 (m.first_name||"").toLowerCase().startsWith(text)||
 (m.other_names||m.other_name||m.middle_name||"").toLowerCase().startsWith(text)||
-(m.last_name||"").toLowerCase().startsWith(text)
-).forEach(m=>{
-box.innerHTML+="<div onclick=\"location.href='member.html?id="+(m.id||members.indexOf(m))+"'\">"+[m.first_name,m.other_names||m.middle_name,m.last_name].filter(Boolean).join(" ")+"</div>";
-});
+(m.last_name||"").toLowerCase().startsWith(text)).forEach(m=>{
+box.innerHTML+="<div onclick=\"location.href='member.html?id="+(m.id||members.indexOf(m))+"'\">"+
+[m.first_name,m.other_names||m.middle_name,m.last_name].filter(Boolean).join(" ")+"</div>";});
 }
 </script>
 </body>
