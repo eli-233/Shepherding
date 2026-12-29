@@ -1,76 +1,114 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shepherding Login</title>
-<style>
-body{margin:0;font-family:Georgia,serif;min-height:100vh;display:flex;
-background:
-radial-gradient(circle at 78% 18%,rgba(242,207,107,.95) 0 55px,rgba(242,207,107,.25) 56px 120px,transparent 121px),
-linear-gradient(rgba(6,35,64,.35),rgba(6,35,64,.55)),
-radial-gradient(ellipse at 20% 115%,#2e7d52 0 45%,transparent 46%),
-radial-gradient(ellipse at 85% 120%,#1f5c3d 0 50%,transparent 51%),
-linear-gradient(#7fb2d9 0%,#cfe5f2 45%,#8fbf7f 46%,#2e7d52 100%)}
-.left{flex:1;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center}
-.logo{font-size:42px;font-weight:bold;letter-spacing:1px}
-.logo span{color:#d4a017}
-.leaf{width:150px;height:6px;background:linear-gradient(90deg,#d4a017,transparent);border-radius:6px;margin:10px 0 28px}
-.verse{font-size:16px;line-height:1.5;max-width:460px;margin-top:auto}
-.ref{color:#f2cf6b;font-size:14px;margin-top:14px}
-.right{width:420px;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
-.box{background:rgba(255,255,255,.92);border-radius:22px;padding:30px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.box h2{margin:0 0 6px;color:#0b2a4a;font-size:30px}
-.box p{color:#666;margin:0 0 20px;font-family:Arial,sans-serif}
-label{font-family:Arial,sans-serif;font-weight:bold;display:block;margin:14px 0 6px;color:#0b2a4a}
-input,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:12px;box-sizing:border-box;font-size:16px}
-button{width:100%;padding:15px;border:0;border-radius:12px;background:#0b2a4a;color:#fff;font-size:17px;margin-top:20px;cursor:pointer}
-button:hover{background:#123c66}
-.small{text-align:center;font-family:Arial,sans-serif;font-size:14px;color:#666;margin-top:16px}
-.small a{color:#b8860b;font-weight:bold;text-decoration:none}
-#msg{color:#c0392b;font-family:Arial,sans-serif;text-align:center;margin-top:12px}
-@media(max-width:820px){
-body{display:block;padding:20px;box-sizing:border-box}
-.left{padding:18px 4px}.verse{font-size:15px}.logo{font-size:30px}
-.right{width:100%;padding:10px 0}
-.box{background:rgba(255,255,255,.88)}
-}
-</style>
-<link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
-</head>
-<body>
-<div class="left">
-<div class="logo">Shepherd<span class="crossi">ı</span>ng
-<svg class="branch" viewBox="0 0 320 46">
-<path d="M6 34 C90 44, 220 40, 292 14" fill="none" stroke="#d4a017" stroke-width="5" stroke-linecap="round"/>
-<path d="M292 14 C292 2, 304 -2, 314 2 C312 14, 302 20, 292 14 Z" fill="#d4a017"/>
-</svg>
-</div>
-
-<div class="verse">"I am the good shepherd. The good shepherd lays down his life for the sheep."</div>
-<div class="ref">John 10:11</div>
-</div>
-<div class="right">
-<div class="box">
-<h2>Welcome back</h2>
-<p>Care for every member.</p>
-<label>Church</label>
-<input id="church" placeholder="e.g. Church Name">
-<label>Branch</label>
-<input id="branch" placeholder="e.g. Branch Name / Nickname">
-<button onclick="login()">Enter</button>
-<div id="msg"></div>
-<div class="small">New church? <a href="settings.html">Set up your church</a></div>
-</div>
-</div>
-<script>
-const $=id=>document.getElementById(id);
-$("church").value=localStorage.getItem("shepherding_church")||"";
-$("branch").value=localStorage.getItem("shepherding_branch")||"";
-function login(){
-if(!$("church").value.trim()){$("msg").textContent="Enter your church name.";return;}
-localStorage.setItem("shepherding_church",$("church").value.trim());
-localStorage.setItem("shepherding_branch",$("branch").value.trim());
-location.href="dashboard.html";}
-</script>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Shepherding Sign In</title>
+    <link rel="stylesheet" href="signin.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body>
+    <main>
+      <div class="top">
+        <span hidden>🔒 <b data-t="secure">Secure Login</b></span
+        ><select id="lang" aria-label="Language" onchange="tr(this.value)">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="pt">Português</option>
+          <option value="ar">العربية</option>
+        </select>
+      </div>
+      <div class="brand">
+        <img src="images/logo.png" alt="Shepherding" />
+        <h2 data-t="care">Care for His people</h2>
+        <p data-t="soul">Care for every soul. Guidance for every flock.</p>
+        <p>
+          “I am the good shepherd. The good shepherd lays down his life for the
+          sheep.” John 10:11
+        </p>
+      </div>
+      <div class="card">
+        <h1 data-t="welcome">Welcome back</h1>
+        <select
+          class="f"
+          id="title"
+          onchange="other.hidden=this.value!='other'"
+        >
+          <option value="" data-t="title">Title</option>
+        </select>
+        <input
+          class="f"
+          id="other"
+          data-p="yours"
+          placeholder="Type your title"
+          hidden
+        />
+        <input class="f" data-p="name" placeholder="Full name" />
+        <input class="f" data-p="church" placeholder="Church name" />
+        <input
+          class="f"
+          type="email"
+          data-p="email"
+          placeholder="Email address"
+        />
+        <div class="pw">
+          <input
+            class="f"
+            id="pass"
+            type="password"
+            data-p="pass"
+            placeholder="Password"
+          /><button
+            type="button"
+            aria-label="Show password"
+            onclick="pass.type=pass.type=='password'?'text':'password'"
+          >
+            👁
+          </button>
+        </div>
+        <div class="r">
+          <a data-t="forgot" onclick="soon()">Forgot password?</a>
+        </div>
+        <button class="btn" data-t="signin" onclick="signIn()">Sign In</button>
+        <div class="or" data-t="bio">Or continue with</div>
+        <div class="bio">
+          <button onclick="soon()">
+            <i
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M5 9a8 8 0 0 1 14 0M4 15c1-6 3-8 8-8s8 3 8 8M7 19c0-5 1-9 5-9s5 3 5 7M10 21c-1-3 0-8 2-8s1 5 3 8"
+                /></svg></i
+            ><span data-t="fp">Fingerprint</span>
+          </button>
+          <button onclick="soon()">
+            <i
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M9 9v1M15 9v1M9 15q3 2 6 0"
+                /></svg></i
+            ><span data-t="face">Face</span>
+          </button>
+        </div>
+        <p id="msg" role="status"></p>
+        <p class="c">
+          <a data-t="admin" onclick="soon()">Contact Church Admin</a>
+        </p>
+        <p class="c">
+          <a data-t="reg" href="settings.html">Register your church</a>
+        </p>
+        <p class="c">
+          Test version: your password is not checked or saved yet.
+        </p>
+      </div>
+    </main>
+    <script src="signin.js"></script>
+    <script>
+      if ("serviceWorker" in navigator)
+        navigator.serviceWorker.register("sw.js");
+    </script>
+  </body>
 </html>
