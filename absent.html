@@ -99,7 +99,7 @@ function showAbsent(){
   }
 
   absentMembers.forEach(m => {
-    const name = (m.known_name || m.first_name) + " " + m.last_name;
+    const name = m.first_name + " " + m.last_name + (m.known_name && m.known_name !== m.first_name ? " (" + m.known_name + ")" : "");
     list.innerHTML += `
       <div class="alert ${m.missed >= 3 ? 'urgent' : ''}">
         <b>${name}</b> - ${m.department}<br>
