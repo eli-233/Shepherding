@@ -46,4 +46,5 @@ function draw(){const t=document.getElementById("q").value.toLowerCase();
 document.getElementById("list").innerHTML=all.filter(m=>[m.known_name,m.first_name,m.last_name].some(n=>(n||"").toLowerCase().startsWith(t)))
 .map(m=>`<p><a href="member.html?id=${m.id}">${esc(m.first_name+" "+m.last_name)}</a> - ${esc(m.department)}</p>`).join("")||"<p>No members found.</p>";}
 draw();
-</script></body></html>
+</script><script src="loader.js"></script>
+</body></html>

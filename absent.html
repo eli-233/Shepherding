@@ -99,5 +99,6 @@ function followed(i){const report=prompt("Short report:");if(report===null)retur
   const all=get("shepherding_followups");all.push({id:found[i].id,service,last,report,date:new Date().toISOString().slice(0,10)});
   localStorage.setItem("shepherding_followups",JSON.stringify(all));checkAbsent();}
 </script>
+<script src="loader.js"></script>
 </body>
 </html>
