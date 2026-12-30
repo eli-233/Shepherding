@@ -1,126 +1,135 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shepherding Dashboard</title>
-<style>
-:root{--primary:#0b2a4a;--accent:#d4a017}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6f5;display:flex}
-.sidebar{width:210px;min-height:100vh;background:var(--primary);color:#fff;padding:24px 16px;box-sizing:border-box}
-.sidebar img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;box-sizing:border-box}
-.sidebar h2{color:var(--accent);margin:12px 0 4px}.sidebar p{color:#c9d6e3;font-size:13px;margin:0 0 24px}
-.sidebar a{display:block;color:#fff;text-decoration:none;padding:12px 10px;border-radius:10px;margin-bottom:6px}
-.sidebar a.active,.sidebar a:hover{background:rgba(255,255,255,.12)}
-.main{flex:1;padding:20px;max-width:960px}
-.hero{background:linear-gradient(135deg,var(--primary),#174a7c);color:#fff;border-radius:20px;padding:22px;margin-bottom:16px;display:flex;gap:18px;align-items:center}
-.hero img{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:18px;padding:8px;box-sizing:border-box}
-.hero h1{margin:0 0 6px}.hero p{margin:0;color:#dbe7f2}
-.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-h3{margin:0 0 12px;color:var(--primary)}.muted{color:#666}
-.days{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.day{width:44px;height:44px;border-radius:50%;border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;font-weight:bold;color:var(--primary)}
-.day.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.stat{background:#eef3f8;border-radius:14px;padding:16px;text-align:center}
-.stat b{font-size:28px;color:var(--primary);display:block}
-.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.action{background:var(--primary);color:#fff;border-radius:14px;padding:18px;text-decoration:none;font-weight:bold;text-align:center}
-.action span{display:block;font-weight:normal;font-size:13px;color:#dbe7f2;margin-top:6px}
-input{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
-#suggestions div{padding:12px;border-bottom:1px solid #eee;cursor:pointer}
-.chip{display:inline-block;background:#eef3f8;color:var(--primary);border-radius:20px;padding:7px 12px;margin:0 6px 8px 0;font-weight:bold}
-@media(max-width:700px){body{display:block}.sidebar{width:100%;min-height:0}.sidebar a{display:inline-block}.hero{display:block}.hero img{margin-bottom:12px}}
-</style>
-<link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
-<style>img[src=""]{display:none!important}</style>
-</head>
-<body>
-<div class="sidebar">
-<img id="sideLogo" alt="Church logo">
-<h2>Shepherding</h2><p>Care for every member</p>
-<a class="active" href="dashboard.html">Dashboard</a>
-<a href="attendance.html">Attendance</a><a href="absent.html">Absent Alerts</a>
-<a href="members.html">Members</a>
-<a href="departments.html">Departments</a>
-<a href="settings.html">Settings</a>
-</div>
-<div class="main">
-<div class="hero">
-<img id="heroLogo" alt="Church logo">
-<div>
-<h1 id="churchName">Your Church</h1>
-<p id="todayService">Loading service days...</p>
-</div>
-</div>
-<div class="card">
-<h3>Service Days</h3>
-<div class="days" id="days"></div>
-<p class="muted" id="serviceList"></p>
-<div id="branches"></div>
-</div>
-<div class="card">
-<h3>Overview</h3>
-<div class="stats">
-<div class="stat"><b id="totalMembers">0</b>Total Members</div>
-<div class="stat"><b id="presentToday">0</b>Present Last Service</div>
-<div class="stat"><b id="absentToday">0</b>Absent Last Service</div>
-<div class="stat"><b id="needsFollowUp">0</b>Needs a Shepherd</div>
-<div class="stat"><b id="totalDepartments">0</b>Departments</div>
-</div>
-</div>
-<div class="card">
-<h3>Quick Actions</h3>
-<div class="actions">
-<a class="action" href="attendance.html">Take Attendance<span>Mark who is present</span></a>
-<a class="action" href="members.html">Members<span>Add and view members</span></a>
-<a class="action" href="departments.html">Departments<span>Meeting days and groups</span></a>
-<a class="action" href="settings.html">Customize<span>Logo, colors and services</span></a>
-</div>
-</div>
-<div class="card">
-<h3>Find a Member</h3>
-<input id="search" placeholder="Start typing a name..." oninput="suggest()">
-<div id="suggestions"></div>
-</div>
-</div>
-<script>
-const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-const letters=["S","M","T","W","T","F","S"];
-const settings=JSON.parse(localStorage.getItem("shepherding_settings")||"{}");
-const serviceDays=settings.serviceDays||[];
-if(settings.primary)document.documentElement.style.setProperty("--primary",settings.primary);
-if(settings.accent)document.documentElement.style.setProperty("--accent",settings.accent);
-document.getElementById("churchName").textContent=settings.mother||"Your Church";
-document.getElementById("sideLogo").src=settings.logo||"";
-document.getElementById("heroLogo").src=settings.logo||"";
-document.getElementById("days").innerHTML=letters.map((l,i)=>"<div class=\"day"+(serviceDays.some(d=>d.day===i)?" on":"")+"\">"+l+"</div>").join("");
-const today=new Date().getDay(),todays=serviceDays.find(d=>d.day===today);
-document.getElementById("todayService").textContent=!serviceDays.length
-?"No service days set yet. Go to Settings and tap your church's service days."
-:todays?"Today: "+(todays.name||dayNames[today]+" Service"):"No service today ("+dayNames[today]+").";
-document.getElementById("serviceList").textContent=serviceDays.slice().sort((a,b)=>a.day-b.day)
-.map(d=>dayNames[d.day]+": "+(d.name||"Service")).join("  •  ");
-document.getElementById("branches").innerHTML=(settings.branches||[]).map(b=>"<span class=\"chip\">"+b.nick+"</span>").join("");
-const members=JSON.parse(localStorage.getItem("shepherding_members")||"[]");
-const records=JSON.parse(localStorage.getItem("shepherding_attendance")||"[]");
-const departments=JSON.parse(localStorage.getItem("shepherding_departments")||"[]");
-const latest=records[records.length-1],presentCount=latest?latest.present.length:0;
-document.getElementById("totalMembers").textContent=members.length;
-document.getElementById("presentToday").textContent=presentCount;
-document.getElementById("absentToday").textContent=Math.max(members.length-presentCount,0);
-document.getElementById("needsFollowUp").textContent=members.filter(m=>!m.shepherd).length;
-document.getElementById("totalDepartments").textContent=departments.length;
-function suggest(){
-const text=document.getElementById("search").value.toLowerCase(),box=document.getElementById("suggestions");
-box.innerHTML="";if(!text)return;
-members.filter(m=>(m.known_name||"").toLowerCase().startsWith(text)||
-(m.first_name||"").toLowerCase().startsWith(text)||
-(m.other_names||m.other_name||m.middle_name||"").toLowerCase().startsWith(text)||
-(m.last_name||"").toLowerCase().startsWith(text)).forEach(m=>{
-box.innerHTML+="<div onclick=\"location.href='member.html?id="+(m.id||members.indexOf(m))+"'\">"+
-[m.first_name,m.other_names||m.middle_name,m.last_name].filter(Boolean).join(" ")+"</div>";});
-}
-</script>
-<script src="loader.js"></script>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Shepherding Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body>
+    <aside>
+      <svg
+        class="leaf"
+        viewBox="0 0 46 600"
+        preserveAspectRatio="none"
+        fill="none"
+        stroke="#c9a22e"
+      >
+        <path d="M40 0Q0 200 34 380T30 600" stroke-width="2" />
+        <path
+          d="M19 190q22-6 24-34-24 6-24 34M24 320q20-2 26-28-22 2-26 28"
+          fill="#c9a22e"
+        />
+      </svg>
+      <div class="brand">
+        <img src="images/dash-2.png" alt="" />
+        <div><b>Shepherding</b><small>Care for His people</small></div>
+      </div>
+      <nav id="side"></nav>
+      <div class="quote">
+        One flock. One shepherd. Connected in faith, service and love.<br /><br />John
+        10:11
+      </div>
+      <div class="me">
+        <button class="av who" aria-label="Profile"></button>
+        <div><b class="full"></b><br />Administrator</div>
+      </div>
+    </aside>
+    <main>
+      <div class="phone">
+        <div class="brand">
+          <img src="images/dash-2.png" alt="" />
+          <div><b>Shepherding</b><small>Care for His people</small></div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <button class="av" id="bell" aria-label="Notifications">
+            <svg class="i" viewBox="0 0 24 24">
+              <path d="M6 17V10a6 6 0 0112 0v7l2 2H4zM10 22h4" /></svg
+            ><b id="badge"></b></button
+          ><button class="av who" aria-label="Profile"></button>
+        </div>
+      </div>
+      <div class="top">
+        <label class="find"
+          ><svg class="i" viewBox="0 0 24 24">
+            <path d="M10 3a7 7 0 100 14 7 7 0 000-14M15 15l6 6" /></svg
+          ><input id="q" placeholder="Search members" autocomplete="off" />
+          <div id="res"></div
+        ></label>
+        <a class="desk pill" href="absent.html" aria-label="Alerts"
+          ><svg class="i" viewBox="0 0 24 24">
+            <path d="M6 17V10a6 6 0 0112 0v7l2 2H4zM10 22h4" />
+          </svg>
+          <b id="bn"></b></a
+        ><a class="desk pill" href="settings.html"
+          ><b id="br"></b><br /><span id="nick"></span> ▾</a
+        ><a class="desk pill" href="leaders.html">+ Add Leader</a
+        ><a class="desk pill blue" href="register.html">+ Register Member</a>
+      </div>
+      <div class="hero">
+        <div>
+          <a class="chip" href="settings.html"
+            ><span class="av church" title="Church logo"></span
+            ><span
+              ><b class="mother"></b><br /><small class="branch"></small></span
+          ></a>
+          <h1><span id="hi"></span>,<br /><span class="full"></span> 👋</h1>
+          <div>Let’s shepherd your flock today. 🌤️</div>
+          <p style="font-size: 13px"><span id="now"></span></p>
+        </div>
+        <div class="box">
+          <h3>📅 Service Days</h3>
+          <div class="days" id="days"></div>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="two">
+        <div class="box">
+          <h3>📊 <a href="attendance.html">Attendance: last services ›</a></h3>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="box">
+          <h3 style="display: flex; justify-content: space-between">
+            🔔 Recent Alerts
+            <a href="absent.html" style="color: var(--b)">View All →</a>
+          </h3>
+          <div id="alerts"></div>
+        </div>
+      </div>
+      <div class="quick">
+        <h3 style="margin: 0">⚡ Quick Actions</h3>
+        <a class="box" href="register.html"
+          ><svg class="i" viewBox="0 0 24 24">
+            <path
+              d="M9 4a4 4 0 100 8 4 4 0 000-8M2 21c0-8 14-8 14 0M19 8v6M16 11h6"
+            />
+          </svg>
+          Register Member</a
+        ><a class="box" href="attendance.html"
+          ><svg class="i" viewBox="0 0 24 24">
+            <path d="M6 4h12v17H6zM9 2h6v4H9zM9 13l2 2 4-4" />
+          </svg>
+          Mark Attendance</a
+        ><a class="box" href="absent.html"
+          ><svg class="i" viewBox="0 0 24 24">
+            <path d="M6 17V10a6 6 0 0112 0v7l2 2H4zM10 22h4" />
+          </svg>
+          Absent Alerts</a
+        >
+      </div>
+      <footer><span id="foot"></span><span id="live"></span></footer>
+    </main>
+    <nav id="tabs"></nav>
+    <div class="sheet" id="sheet" hidden></div>
+    <script src="dashboard.js"></script>
+    <script>
+      if ("serviceWorker" in navigator)
+        navigator.serviceWorker.register("sw.js");
+    </script>
+    <script src="loader.js"></script>
+  </body>
 </html>

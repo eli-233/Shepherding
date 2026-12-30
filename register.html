@@ -56,6 +56,8 @@
 
     <label>Mobile Number for SMS alerts</label>
     <input id="phone1">
+    <label>Date of Birth (optional)</label>
+    <input id="dob" type="date">
     <div id="extraPhones"></div>
     <button class="light" onclick="addPhone()">+ Add another number</button>
 
@@ -138,6 +140,7 @@ function saveMember(){
     const member = {
       id: Date.now(),
       known_name: document.getElementById("known").value.trim(),
+      dob: document.getElementById("dob").value,
       first_name: first,
       last_name: last,
       other_names: document.getElementById("other").value.trim(),
