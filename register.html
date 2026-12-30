@@ -1,166 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Register Member - Shepherding</title>
-<style>
-  body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#12275a;display:flex}
-  .sidebar{width:240px;min-height:100vh;background:#0b2a6b;color:white;padding:24px;box-sizing:border-box}
-  .sidebar a{display:block;color:white;text-decoration:none;padding:12px 0}
-  .gold{color:#d4af37}.main{flex:1;padding:28px}
-  .box{background:white;padding:28px;border-radius:18px;max-width:760px}
-  label{font-weight:bold;display:block;margin-top:16px}
-  input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #c9d6f2;border-radius:10px;box-sizing:border-box}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  button{background:#1450b4;color:white;border:0;padding:13px 18px;border-radius:10px;cursor:pointer;margin-top:20px}
-  .light{background:white;color:#1450b4;border:1px solid #1450b4}
-  #loading{display:none;text-align:center;font-size:28px;margin-top:18px;animation:blink 1.2s infinite}
-  @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
-</style>
-<link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
-</head>
-<body>
-<aside class="sidebar">
-  <h1>Shepherd<span class="gold">i</span>ng</h1>
-  <p class="gold">━━━━ 🌿</p>
-  <a href="dashboard.html">Dashboard</a>
-  <a href="register.html">Register Member</a>
-  <a href="attendance.html">Mark Attendance</a>
-  <a href="absent.html">Absent Alerts</a>
-  <a href="departments.html">Departments and Service Days</a>
-  <a href="leaders.html">Leaders and Access</a>
-  <a href="settings.html">Settings</a>
-</aside>
-
-<main class="main">
-  <div style="text-align:right">
-    <select><option>Branch - Nickname</option></select>
-    <button onclick="location.href='leaders.html'">+ Add Leader</button>
-    <button>+ Register Member</button>
-  </div>
-
-  <h2>Register Member</h2>
-  <div class="box">
-    <label>Photo</label>
-    <input type="file" id="photo" accept="image/*" onchange="previewPhoto(event)">
-<img id="photoPreview" style="display:none;width:140px;height:140px;object-fit:cover;border-radius:50%;margin-top:10px;border:3px solid #1e40af">
-    <label><input type="checkbox" style="width:auto"> Consent for face recognition</label>
-
-    <div class="row">
-      <div><label>Known Name / Nickname (optional)</label><input id="known"></div>
-      <div><label>First Name</label><input id="first"></div>
-      <div><label>Last Name</label><input id="last"></div>
-      <div><label>Other Names (optional)</label><input id="other"></div>
-    </div>
-
-    <label>Mobile Number for SMS alerts</label>
-    <input id="phone1">
-    <label>Date of Birth (optional)</label>
-    <input id="dob" type="date">
-    <div id="extraPhones"></div>
-    <button class="light" onclick="addPhone()">+ Add another number</button>
-
-    <label>Invited By (optional)</label>
-    <input id="invited">
-
-    <label>Department</label>
-    <select id="department">
-    <option>Not Yet in a Department</option>
-      <option>Media</option><option>Choir</option><option>Ushering</option>
-      <option>Protocol</option><option>Prayer</option>
-      <option>Evangelism / Follow-Up</option><option>Children</option>
-      <option>Youth</option><option>Men</option><option>Women</option>
-      <option>Sanctuary / Cleaning</option><option>Technical / Sound</option>
-      <option>Drama</option><option>Dance</option><option>Hospitality</option>
-      <option>Security</option>
-    </select>
-    <button class="light" onclick="addDepartment()">+ Add Department</button>
-
-    <label>Status</label>
-    <select id="status">
-      <option>Member</option><option>Student</option><option>Visitor</option>
-    </select>
-
-    <label>Assigned Shepherd (optional)</label>
-    <input id="shepherd">
-
-    <br><button onclick="saveMember()">Save Member</button>
-    <div id="loading">🐑 🐑 🐑 🧑🏾‍🌾<br><small>Loading...</small></div>
-    <p id="message"></p>
-  </div>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Register Member</title>
+<link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="register.css"><link rel="manifest" href="manifest.json"></head><body>
+<aside>
+      <svg
+        class="leaf"
+        viewBox="0 0 46 600"
+        preserveAspectRatio="none"
+        fill="none"
+        stroke="#c9a22e"
+      >
+        <path d="M40 0Q0 200 34 380T30 600" stroke-width="2" />
+        <path
+          d="M19 190q22-6 24-34-24 6-24 34M24 320q20-2 26-28-22 2-26 28"
+          fill="#c9a22e"
+        />
+      </svg>
+      <div class="brand">
+        <img src="images/dash-2.png" alt="" />
+        <div><b>Shepherding</b><small>Care for His people</small></div>
+      </div>
+      <nav id="side"></nav>
+      <div class="quote">
+        One flock. One shepherd. Connected in faith, service and love.<br /><br />John
+        10:11
+      </div>
+      <div class="me">
+        <button class="av who" aria-label="Profile"></button>
+        <div><b class="full"></b><br />Administrator</div>
+      </div>
+    </aside>
+<main>
+<div class="phone"><a class="pill" href="dashboard.html" aria-label="Back">‹</a><div class="brand"><img src="images/dash-2.png" alt=""><div><b>Shepherding</b><small>Care for His people</small></div></div><button class="av who" aria-label="Profile"></button></div>
+<div class="head"><div><span class="tag">➕ New Member Entry</span><h1>Register Member 🌿</h1><p>Add a new person to your flock. Fields marked * are required.</p></div><a class="pill" href="dashboard.html">Cancel</a></div>
+<div class="box form">
+<section>
+ <div class="upload"><span id="preview">👤</span><b>Add Photo</b><small>Upload a clear photo to help identify this member</small><label class="pill">📷 Take or choose photo<input id="photo" type="file" accept="image/*" hidden></label></div>
+ <p class="tip">💡 A clear photo helps shepherds recognise members quickly on Sunday.</p>
+ <label class="consent"><input id="consent" type="checkbox"> Consent for face recognition</label>
+ <div class="types" role="radiogroup" aria-label="Member type"><label><input type="radio" name="type" value="Member" checked><span>👤 Member</span></label><label><input type="radio" name="type" value="Student"><span>🎓 Student</span></label><label><input type="radio" name="type" value="Visitor"><span>👋 Visitor</span></label></div>
+</section>
+<section class="grid">
+ <label class="wide">Known Name / Nickname (optional)<input id="known" type="text" placeholder="e.g. Kojo, Auntie Ama"></label>
+ <label class="">First Name *<input id="first" type="text" placeholder="e.g. Emmanuel"></label><label class="">Last Name *<input id="last" type="text" placeholder="e.g. Boateng"></label>
+ <label class="wide">Other Names<input id="other" type="text" placeholder="e.g. Kwame, Efua"></label>
+ <div><div id="phones"></div><button type="button" class="link" id="addPhone">⊕ Add another number</button></div>
+ <label>Invited By<input id="invited" list="people" placeholder="Who invited them?"></label>
+ <label>Department<select id="department"></select></label>
+ <button type="button" class="link" id="addDept">＋ Add Department</button>
+ <label class="">Date of Birth (optional)<input id="dob" type="date" placeholder=""></label>
+ <label>Assigned Shepherd<select id="shepherd"></select></label>
+ <p class="wide tip">ℹ️ The assigned shepherd follows up with this member.</p>
+ <datalist id="people"></datalist>
+</section>
+<div class="actions"><span>🛡️ Saved on this device only for now. Use test details.</span><a class="pill" href="dashboard.html">Cancel</a><button type="button" class="pill blue" id="save">✓ Save Member</button></div>
+<p id="msg" role="status"></p>
+</div>
+<footer><span id="foot"></span><span id="live"></span></footer>
 </main>
-
-<script>
-function addPhone(){
-  const input=document.createElement("input");
-  input.placeholder="Extra number";
-  input.style.marginTop="10px";
-  document.getElementById("extraPhones").appendChild(input);
-}
-function addDepartment(){
-  const name=prompt("New department name:");
-  if(name){
-    const option=document.createElement("option");
-    option.text=name;
-    document.getElementById("department").add(option);
-    document.getElementById("department").value=name;
-  }
-}let photoData="";
-function previewPhoto(event){
-  const file=event.target.files[0];
-  if(!file) return;
-  const reader=new FileReader();
-  reader.onload=function(e){
-    const img=new Image();
-    img.onload=function(){
-      const canvas=document.createElement("canvas");
-      const scale=Math.min(400/img.width,400/img.height,1);
-      canvas.width=img.width*scale;
-      canvas.height=img.height*scale;
-      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-      photoData=canvas.toDataURL("image/jpeg",0.8);
-      const preview=document.getElementById("photoPreview");
-      preview.src=photoData;
-      preview.style.display="block";
-    };
-    img.src=e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-function saveMember(){
-  const first = document.getElementById("first").value.trim();
-  const last = document.getElementById("last").value.trim();
-  if(!first || !last){ alert("Enter first name and last name."); return; }
-
-  document.getElementById("loading").style.display="block";
-  setTimeout(function(){
-    document.getElementById("loading").style.display="none";
-
-    const member = {
-      id: Date.now(),
-      known_name: document.getElementById("known").value.trim(),
-      dob: document.getElementById("dob").value,
-      first_name: first,
-      last_name: last,
-      other_names: document.getElementById("other").value.trim(),
-      phone: document.getElementById("phone1").value.trim(),
-      photo: photoData,
-      invited_by: document.getElementById("invited").value.trim(),
-      department: document.getElementById("department").value,
-      status: document.getElementById("status").value,
-      shepherd: document.getElementById("shepherd").value.trim()
-    };
-
-    const members = JSON.parse(localStorage.getItem("shepherding_members") || "[]");
-    members.push(member);
-    localStorage.setItem("shepherding_members", JSON.stringify(members));
-
-    const name = member.known_name || member.first_name;
-    document.getElementById("message").textContent = name + " registered and saved. Total members: " + members.length;
-  },1500);
-}
-</script>
-<script src="loader.js"></script>
-</body>
-</html>
+<nav id="tabs"></nav><div class="sheet" id="sheet" hidden></div>
+<script src="register.js"></script><script src="profile.js"></script><script src="loader.js"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
+</body></html>

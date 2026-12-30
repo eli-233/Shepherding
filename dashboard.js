@@ -300,9 +300,8 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (a.matches(".who")) {
-    open(
-      `<b>${esc(who)}</b><span>Administrator • ${esc(mother)}</span><a href="index.html">Sign out</a>`,
-    );
+    sheet.hidden = true;
+    showProfile(a);
   } else if (a.getAttribute("href") === "#more") {
     e.preventDefault();
     open(
