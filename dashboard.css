@@ -659,3 +659,6 @@ nav#side a:not(:last-child)::after {
 .chip .av img {
   object-fit: contain;
 }
+
+/* Cards: number on top, label beneath, on every screen */
+.stats .st b { order: -1; }

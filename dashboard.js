@@ -282,6 +282,17 @@ $("#bell").onclick = (e) => {
       ($("#alerts").innerHTML || "<span>No new alerts</span>"),
   );
 };
+let opener = null;
+document.addEventListener("click", (e) => {
+  const tapped = e.target.closest('.who, #bell, a[href="#more"]');
+  if (tapped && tapped === opener && !sheet.hidden) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    sheet.hidden = true;
+    return;
+  }
+  if (tapped) opener = tapped;
+}, true);
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a,.who");
   if (!a) {
