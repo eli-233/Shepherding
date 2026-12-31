@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Register Member</title>
-<link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="register.css"><link rel="manifest" href="manifest.json"></head><body>
+<link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="register.css"><link rel="manifest" href="manifest.json"><script src="loader.js"></script>
+</head><body>
 <aside>
       <svg
         class="leaf"
@@ -31,7 +32,7 @@
     </aside>
 <main>
 <div class="phone"><a class="pill" href="dashboard.html" aria-label="Back">‹</a><div class="brand"><img src="images/dash-2.png" alt=""><div><b>Shepherding</b><small>Care for His people</small></div></div><button class="av who" aria-label="Profile"></button></div>
-<div class="head"><div><span class="tag">➕ New Member Entry</span><h1>Register Member 🌿</h1><p>Add a new person to your flock. Fields marked * are required.</p></div><div class="headbtns"><a class="pill" href="absent.html" aria-label="Alerts">🔔</a> <a class="pill cancel" href="dashboard.html">Cancel</a></div></div>
+<div class="head"><div><span class="tag">➕ New Member Entry</span><h1>Register Member 🌿</h1><p>Add a new person to your flock. Fields marked * are required.</p></div><div class="headbtns"><a class="pill" href="absent.html" aria-label="Alerts">🔔</a></div></div>
 <div class="box form">
 <section>
  <div class="upload"><span id="preview">👤</span><b>Add Photo</b><small>Upload a clear photo to help identify this member</small><label class="pill">📷 Take or choose photo<input id="photo" type="file" accept="image/*" hidden></label></div>
@@ -44,7 +45,7 @@
  <label class="">First Name *<input id="first" type="text" placeholder="e.g. Emmanuel"></label><label class="lastn">Last Name *<input id="last" type="text" placeholder="e.g. Boateng"></label>
  <label class="wide othern">Other Names<input id="other" type="text" placeholder="e.g. Kwame, Efua"></label>
  <div><div id="phones"></div><button type="button" class="link" id="addPhone">⊕ Add another number</button></div>
- <label>Invited By<input id="invited" list="people" placeholder="Who invited them?"></label>
+ <label>Invited By<input id="invited" placeholder="Who invited them?"></label>
  <label>Department<select id="department"></select></label>
  <button type="button" class="link" id="addDept">＋ Add Department</button>
  <div class="wide chips" id="chips"></div>
@@ -59,6 +60,5 @@
 <footer><span id="foot"></span><span id="live"></span></footer>
 </main>
 <nav id="tabs"></nav><div class="sheet" id="sheet" hidden></div>
-<script src="register.js"></script><script src="profile.js"></script><script src="loader.js"></script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
+<script src="register.js"></script><script src="profile.js"></script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
 </body></html>

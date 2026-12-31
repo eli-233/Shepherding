@@ -28,6 +28,7 @@ input{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;box-sizin
 @media(max-width:700px){body{display:block}.sidebar{width:100%;min-height:0}.sidebar a{display:inline-block}.hero{display:block}.hero img{margin-bottom:12px}}
 </style><link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
 <style>img[src=""]{display:none!important}</style>
+<script src="loader.js"></script>
 </head>
 <body><div class="sidebar">
 <img id="sideLogo" alt="Church logo">
@@ -44,7 +45,6 @@ const all=JSON.parse(localStorage.getItem("shepherding_members")||"[]");
 const esc=t=>String(t||"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 function draw(){const t=document.getElementById("q").value.toLowerCase();
 document.getElementById("list").innerHTML=all.filter(m=>[m.known_name,m.first_name,m.last_name].some(n=>(n||"").toLowerCase().startsWith(t)))
-.map(m=>`<p><a href="member.html?id=${m.id}">${esc(m.first_name+" "+m.last_name)}</a> - ${esc(m.department)}</p>`).join("")||"<p>No members found.</p>";}
+.map(m=>`<p><a href="member.html?id=${m.id}">${esc(fullName(m))}</a></p>`).join("")||"<p>No members found.</p>";}
 draw();
-</script><script src="loader.js"></script>
-</body></html>
+</script></body></html>

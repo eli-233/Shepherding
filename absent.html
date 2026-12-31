@@ -20,6 +20,7 @@
   @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
 </style>
 <link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
+<script src="loader.js"></script>
 </head>
 <body>
 <aside class="sidebar">
@@ -85,7 +86,7 @@ function checkAbsent(){
   const done=get("shepherding_followups");
   found=get("shepherding_members").map(m=>{let n=0;while(n<dates.length&&!byDate[dates[n]].includes(key(m)))n++;return {...m,missed:n};})
     .filter(m=>m.missed>=need&&!done.some(f=>f.id===m.id&&f.service===service&&f.last===last));
-  list.innerHTML=found.length?found.map((m,i)=>`<div class="alert ${m.missed>=3?'urgent':''}"><b>${esc(key(m))}</b> - ${esc(m.department)}<br>
+  list.innerHTML=found.length?found.map((m,i)=>`<div class="alert ${m.missed>=3?'urgent':''}"><b>${esc(fullName(m))}</b><br>
   <small>Missed ${m.missed} service(s) - Shepherd: ${esc(m.shepherd)||'Not assigned'}</small><br>
   <button onclick="sendSMS(${i})">Send SMS</button><button class="light" onclick="share(${i})">Share to Shepherd</button>
   <button class="light" onclick="followed(${i})">Followed Up ✓</button></div>`).join(""):"<p>No one needs follow-up for this service.</p>";
@@ -93,12 +94,11 @@ function checkAbsent(){
 function sendSMS(i){const m=found[i];if(!m.phone){alert("No phone number saved.");return;}
   location.href="sms:"+m.phone+"?body="+encodeURIComponent("Hello "+(m.known_name||m.first_name)+", we missed you at church. We hope you are well.");}
 function share(i){const m=found[i];
-  const t="Please follow up on "+key(m)+" ("+m.department+"). Missed "+m.missed+" "+service+"(s). Phone: "+(m.phone||"none");
+  const t="Please follow up on "+fullName(m)+". Missed "+m.missed+" "+service+"(s). Phone: "+(m.phone||"none");
   if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(t));}
 function followed(i){const report=prompt("Short report:");if(report===null)return;
   const all=get("shepherding_followups");all.push({id:found[i].id,service,last,report,date:new Date().toISOString().slice(0,10)});
   localStorage.setItem("shepherding_followups",JSON.stringify(all));checkAbsent();}
 </script>
-<script src="loader.js"></script>
 </body>
 </html>

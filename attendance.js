@@ -35,7 +35,7 @@ function draw() {
   $("#counts").innerHTML = `<span>✅ <b>${count}</b> Present</span><span>❌ <b>${members.length - count}</b> Absent</span><span>👥 <b>${members.length}</b> Expected</span>`;
   $("#rows").innerHTML = list.map((m) => {
     const here = m.id in present;
-    return `<div class="row">${face(m)}<div class="name"><b>${esc(m.first_name + " " + m.last_name)}</b><small>${esc(m.known_name ? "Known as " + m.known_name + " • " : "")}${esc(m.department)}<br>${esc(m.phone)}</small></div>
+    return `<div class="row">${face(m)}<div class="name"><b>${esc(fullName(m))}</b><small>${esc(m.phone)}</small></div>
       <small class="state ${here ? "yes" : "no"}">${here ? "✓ Present " + esc(present[m.id]) : "✕ Absent"}</small>
       <div class="switch" data-id="${m.id}"><span role="button" tabindex="0" data-set="1" class="${here ? "yes" : ""}">Present</span><span role="button" tabindex="0" data-set="0" class="${here ? "" : "no"}">Absent</span></div></div>`;
   }).join("") || `<p>${members.length ? "No one matches." : 'No members yet. <a href="register.html">Register a member</a>'}</p>`;
@@ -65,7 +65,7 @@ document.querySelector("main").addEventListener("keydown", (e) => {
 
 $("#search").oninput = () => {
   const text = $("#search").value.trim();
-  $("#found").innerHTML = !text ? "" : shown().slice(0, 4).map((m) => `<span role="button" tabindex="0" data-found="${m.id}">${face(m)} ${esc(m.first_name + " " + m.last_name)} <small>mark present</small></span>`).join("");
+  $("#found").innerHTML = !text ? "" : shown().slice(0, 4).map((m) => `<span role="button" tabindex="0" data-found="${m.id}">${face(m)} ${esc(fullName(m))} <small>mark present</small></span>`).join("");
   draw();
 };
 ["#service", "#session", "#date"].forEach((id) => ($(id).onchange = load));

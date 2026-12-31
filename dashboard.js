@@ -37,7 +37,7 @@ const members = get("shepherding_members", []),
   records = get("shepherding_attendance", []),
   done = get("shepherding_followups", []);
 const keyOf = (m) => (m.known_name || m.first_name) + " " + m.last_name,
-  full = (m) => esc(m.first_name + " " + m.last_name);
+  full = (m) => esc(fullName(m));
 // one entry per date and service, oldest first
 const services = {};
 records.forEach((r) => {
@@ -247,7 +247,7 @@ $("#q").oninput = (e) => {
           );
           return i < 0
             ? ""
-            : `<a href="member.html?id=${m.id}">👤 ${full(m)} • ${esc(m.department || "")} <small>(${["Known name", "First name", "Last name"][i]})</small></a>`;
+            : `<a href="member.html?id=${m.id}">👤 ${full(m)} <small>(${["Known name", "First name", "Last name"][i]})</small></a>`;
         })
         .join("") || "<div>No members found</div>";
 };
@@ -296,7 +296,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a,.who");
   if (!a) {
-    if (!sheet.contains(e.target)) sheet.hidden = true;
+    
     return;
   }
   if (a.matches(".who")) {
@@ -313,3 +313,11 @@ document.addEventListener("click", (e) => {
     );
   }
 });
+
+// bell and More boxes close with their own button
+new MutationObserver(() => {
+  const box = document.querySelector("#sheet");
+  if (box.querySelector(".shut")) return;
+  box.insertAdjacentHTML("beforeend", '<button type="button" class="pill shut">Close</button>');
+  box.querySelector(".shut").onclick = () => { box.hidden = true; };
+}).observe(document.querySelector("#sheet"), { childList: true });

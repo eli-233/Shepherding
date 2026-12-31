@@ -36,6 +36,14 @@ document.addEventListener("click", (e) => {
     e.preventDefault();
     sheet.hidden = !sheet.hidden;
     sheet.innerHTML = MENU.filter((m, i) => ![0, 1, 3].includes(i)).map(item).join("");
-  } else if (!sheet.contains(e.target)) sheet.hidden = true;
+  }
 });
 
+
+// bell and More boxes close with their own button
+new MutationObserver(() => {
+  const box = document.querySelector("#sheet");
+  if (box.querySelector(".shut")) return;
+  box.insertAdjacentHTML("beforeend", '<button type="button" class="pill shut">Close</button>');
+  box.querySelector(".shut").onclick = () => { box.hidden = true; };
+}).observe(document.querySelector("#sheet"), { childList: true });

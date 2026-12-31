@@ -40,11 +40,11 @@ document.addEventListener("click", (e) => {
 });
 
 // Lists
-const DEFAULT_DEPARTMENTS = ["Media", "Choir", "Ushering", "Protocol", "Prayer", "Evangelism", "Children", "Youth"];
+const DEFAULT_DEPARTMENTS = Object.keys(DEPARTMENTS);
 function drawDepartments(selected) {
   const saved = read("shepherding_departments", []).map((d) => d.name);
   const names = ["Not Yet in a Department", ...new Set([...DEFAULT_DEPARTMENTS, ...saved])];
-  const emoji = { Media: "📷", Choir: "🎵", Ushering: "🤝", Protocol: "🛡️", Prayer: "🙏", Evangelism: "📣", Children: "🧒", Youth: "👥" };
+  const emoji = DEPARTMENTS;
   $("#department").innerHTML = names.map((n) => `<option value="${esc(n)}">${emoji[n] || "🏷️"} ${esc(n)}</option>`).join("");
   if (selected) $("#department").value = selected;
   $("#chips").innerHTML = names.map((n) => `<span role="button" tabindex="0" data-name="${esc(n)}">${esc(n)}</span>`).join("");
@@ -64,7 +64,7 @@ drawDepartments();
 const leaders = read("shepherding_leaders", []).map((l) => l.title + " " + l.name);
 $("#shepherd").innerHTML = '<option value="">No shepherd yet</option>' + leaders.map((n) => `<option>${esc(n)}</option>`).join("");
 const members = () => read("shepherding_members", []);
-$("#people").innerHTML = [...leaders, ...members().map((m) => m.first_name + " " + m.last_name)].map((n) => `<option value="${esc(n)}">`).join("");
+suggest($("#invited"), () => [...leaders, ...members().map((m) => m.first_name + " " + m.last_name)]);
 
 $("#addDept").onclick = () => {
   const name = (prompt("New department name:") || "").trim();
@@ -76,7 +76,7 @@ $("#addDept").onclick = () => {
 };
 
 // Phone numbers
-const CODES = ["🇬🇭 +233", "🇳🇬 +234", "🇨🇮 +225", "🇹🇬 +228", "🇧🇫 +226", "🇰🇪 +254", "🇿🇦 +27", "🇬🇧 +44", "🇺🇸 +1"];
+const CODES = ["🇬🇭 +233", "🇳🇬 +234", "🇨🇮 +225", "🇹🇬 +228", "🇧🇫 +226", "🇧🇯 +229", "🇳🇪 +227", "🇲🇱 +223", "🇸🇳 +221", "🇬🇲 +220", "🇬🇳 +224", "🇸🇱 +232", "🇱🇷 +231", "🇨🇻 +238", "🇨🇲 +237", "🇬🇦 +241", "🇨🇬 +242", "🇨🇩 +243", "🇦🇴 +244", "🇹🇩 +235", "🇰🇪 +254", "🇺🇬 +256", "🇹🇿 +255", "🇷🇼 +250", "🇧🇮 +257", "🇪🇹 +251", "🇸🇸 +211", "🇸🇩 +249", "🇸🇴 +252", "🇿🇦 +27", "🇳🇦 +264", "🇧🇼 +267", "🇿🇼 +263", "🇿🇲 +260", "🇲🇼 +265", "🇲🇿 +258", "🇱🇸 +266", "🇸🇿 +268", "🇲🇬 +261", "🇲🇺 +230", "🇪🇬 +20", "🇱🇾 +218", "🇹🇳 +216", "🇩🇿 +213", "🇲🇦 +212", "🇺🇸 +1", "🇨🇦 +1", "🇯🇲 +1876", "🇹🇹 +1868", "🇲🇽 +52", "🇧🇷 +55", "🇦🇷 +54", "🇨🇴 +57", "🇨🇱 +56", "🇵🇪 +51", "🇬🇧 +44", "🇮🇪 +353", "🇫🇷 +33", "🇩🇪 +49", "🇮🇹 +39", "🇪🇸 +34", "🇵🇹 +351", "🇳🇱 +31", "🇧🇪 +32", "🇨🇭 +41", "🇦🇹 +43", "🇸🇪 +46", "🇳🇴 +47", "🇩🇰 +45", "🇫🇮 +358", "🇵🇱 +48", "🇨🇿 +420", "🇬🇷 +30", "🇷🇴 +40", "🇭🇺 +36", "🇺🇦 +380", "🇷🇺 +7", "🇹🇷 +90", "🇮🇱 +972", "🇯🇴 +962", "🇱🇧 +961", "🇸🇦 +966", "🇦🇪 +971", "🇶🇦 +974", "🇰🇼 +965", "🇴🇲 +968", "🇧🇭 +973", "🇮🇳 +91", "🇵🇰 +92", "🇧🇩 +880", "🇱🇰 +94", "🇳🇵 +977", "🇨🇳 +86", "🇭🇰 +852", "🇯🇵 +81", "🇰🇷 +82", "🇵🇭 +63", "🇻🇳 +84", "🇹🇭 +66", "🇲🇾 +60", "🇸🇬 +65", "🇮🇩 +62", "🇦🇺 +61", "🇳🇿 +64", "🇫🇯 +679", "🇵🇬 +675"];
 function addPhone() {
   const first = !$("#phones").children.length;
   $("#phones").insertAdjacentHTML("beforeend",
@@ -119,11 +119,19 @@ $("#save").onclick = () => {
   });
   try { localStorage.setItem("shepherding_members", JSON.stringify(all)); }
   catch (e) { $("#msg").textContent = "⚠️ This device is full. Try saving without a photo."; return; }
-  const saved = value("known") || value("first");
+  const saved = fullName(all[all.length - 1]);
   document.querySelectorAll(".grid input").forEach((i) => (i.value = ""));
   $("#phones").innerHTML = ""; addPhone();
   drawDepartments();
   $("#consent").checked = false; photo = "";
   $("#preview").style.backgroundImage = ""; $("#preview").textContent = "👤";
-  $("#msg").textContent = `✅ ${saved} registered. Total members: ${all.length}`;
+  const note = $("#msg");
+  note.textContent = `✅ ${saved} has been registered.`;
+  note.style.cssText = "opacity:1;transition:none";
+  footTotal();
+  clearTimeout(note.timer);
+  note.timer = setTimeout(() => {
+    note.style.cssText = "opacity:0;transition:opacity 1s";
+    note.timer = setTimeout(() => { note.textContent = ""; note.style.cssText = ""; }, 1000);
+  }, 9000);
 };

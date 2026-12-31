@@ -662,3 +662,6 @@ nav#side a:not(:last-child)::after {
 
 /* Cards: number on top, label beneath, on every screen */
 .stats .st b { order: -1; }
+
+/* see-through boxes so the background shows */
+.box { background: rgba(255,255,255,.7) !important; backdrop-filter: blur(5px); }

@@ -1,5 +1,4 @@
-"Mr,Mrs,Miss,Ms,Madam,Papa,Maame,Dr,Prof,Apostle,Prophet,Prophetess,Archbishop,Bishop,Overseer,Reverend,Pastor,Lady Pastor,Evangelist,Minister,Elder,Presiding Elder,Deacon,Deaconess,Catechist,Brother,Sister,Honourable,Nana"
-  .split(",")
+"Mr,Mrs,Miss,Ms,Mx,Sir,Madam,Lady,Dame,Papa,Maame,Daddy,Mummy,Auntie,Uncle,Brother,Sister,Nana,Togbe,Mama,Alhaji,Hajia,Chief,Honourable,His Excellency,Her Excellency,Dr,Rev. Dr,Prof,Engineer,Lawyer,Justice,Captain,Major,Colonel,General,Inspector,Apostle,Chief Apostle,Prophet,Prophetess,Patriarch,Archbishop,Bishop,Presiding Bishop,General Overseer,Overseer,Superintendent,Moderator,Chairman,Very Reverend,Right Reverend,Most Reverend,Reverend,Reverend Minister,Senior Pastor,Head Pastor,Associate Pastor,Assistant Pastor,Resident Pastor,Youth Pastor,Pastor,Lady Pastor,Osofo,Osofo Maame,Evangelist,Missionary,Teacher,Minister,Father,Monsignor,Canon,Venerable,Vicar,Curate,Chaplain,Presiding Elder,Elder,Lady Elder,Deacon,Deaconess,Catechist,Lay Preacher,Steward,Shepherd".split(",")
   .forEach((t) => title.add(new Option(t)));
 title.add(new Option("Other", "other"));
 const K =
