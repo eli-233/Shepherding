@@ -14,3 +14,11 @@
 .actions{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;border-top:1px solid #e3e8f8;padding-top:12px}.actions span{margin-right:auto;font-size:13px}
 #msg{grid-column:1/-1;margin:0;font-weight:bold;color:var(--b)}
 @media(max-width:860px){.form{grid-template-columns:1fr}.phone .brand b{font-size:19px}.head>.pill{display:none}.grid{grid-template-columns:1fr}.grid #phones{width:100%}}
+#tabs a.on{background:var(--b);color:#fff;border-radius:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:#eef3ff;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer}.chips span.on{background:var(--b);color:#fff}
+@media(max-width:860px){
+.form{display:flex;flex-direction:column;gap:12px}.form>section:first-child{display:contents}
+.upload{display:grid;grid-template-columns:96px 1fr;justify-items:start;text-align:left}#preview{width:90px;height:90px;font-size:40px;grid-row:span 3;align-self:center}
+.grid{grid-template-columns:1fr 1fr}.grid>*{grid-column:1/-1}.grid>.lastn,.grid>.othern{grid-column:auto}
+.types,.actions,#msg{order:2}.types::before{content:"Status";font-weight:bold;font-size:13px;align-self:center}
+.headbtns .cancel{display:none}}

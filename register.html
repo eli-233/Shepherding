@@ -31,7 +31,7 @@
     </aside>
 <main>
 <div class="phone"><a class="pill" href="dashboard.html" aria-label="Back">‹</a><div class="brand"><img src="images/dash-2.png" alt=""><div><b>Shepherding</b><small>Care for His people</small></div></div><button class="av who" aria-label="Profile"></button></div>
-<div class="head"><div><span class="tag">➕ New Member Entry</span><h1>Register Member 🌿</h1><p>Add a new person to your flock. Fields marked * are required.</p></div><a class="pill" href="dashboard.html">Cancel</a></div>
+<div class="head"><div><span class="tag">➕ New Member Entry</span><h1>Register Member 🌿</h1><p>Add a new person to your flock. Fields marked * are required.</p></div><div class="headbtns"><a class="pill" href="absent.html" aria-label="Alerts">🔔</a> <a class="pill cancel" href="dashboard.html">Cancel</a></div></div>
 <div class="box form">
 <section>
  <div class="upload"><span id="preview">👤</span><b>Add Photo</b><small>Upload a clear photo to help identify this member</small><label class="pill">📷 Take or choose photo<input id="photo" type="file" accept="image/*" hidden></label></div>
@@ -41,12 +41,13 @@
 </section>
 <section class="grid">
  <label class="wide">Known Name / Nickname (optional)<input id="known" type="text" placeholder="e.g. Kojo, Auntie Ama"></label>
- <label class="">First Name *<input id="first" type="text" placeholder="e.g. Emmanuel"></label><label class="">Last Name *<input id="last" type="text" placeholder="e.g. Boateng"></label>
- <label class="wide">Other Names<input id="other" type="text" placeholder="e.g. Kwame, Efua"></label>
+ <label class="">First Name *<input id="first" type="text" placeholder="e.g. Emmanuel"></label><label class="lastn">Last Name *<input id="last" type="text" placeholder="e.g. Boateng"></label>
+ <label class="wide othern">Other Names<input id="other" type="text" placeholder="e.g. Kwame, Efua"></label>
  <div><div id="phones"></div><button type="button" class="link" id="addPhone">⊕ Add another number</button></div>
  <label>Invited By<input id="invited" list="people" placeholder="Who invited them?"></label>
  <label>Department<select id="department"></select></label>
  <button type="button" class="link" id="addDept">＋ Add Department</button>
+ <div class="wide chips" id="chips"></div>
  <label class="">Date of Birth (optional)<input id="dob" type="date" placeholder=""></label>
  <label>Assigned Shepherd<select id="shepherd"></select></label>
  <p class="wide tip">ℹ️ The assigned shepherd follows up with this member.</p>
