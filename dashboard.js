@@ -235,18 +235,6 @@ if (birthdays.length)
     birthdays.map(full).join(", "),
     "members",
   ]);
-// the number on the bell counts only notifications that have not been opened yet
-const seen = get("shepherding_seen", []);
-const ids = notes.map((x) => x[1] + "|" + x[2] + "|" + (last ? last.date : ""));
-const unread = ids.filter((id) => !seen.includes(id)).length;
-$("#bn").textContent = unread || "";
-$("#badge").textContent = unread || "";
-const markSeen = () => {
-  localStorage.setItem("shepherding_seen", JSON.stringify(ids));
-  $("#bn").textContent = "";
-  $("#badge").textContent = "";
-};
-document.querySelector('a[aria-label="Alerts"]')?.addEventListener("click", markSeen);
 $("#alerts").innerHTML =
   notes
     .map(
@@ -293,14 +281,6 @@ const sheet = $("#sheet"),
     sheet.innerHTML = h;
     sheet.hidden = false;
   };
-$("#bell").onclick = (e) => {
-  e.stopPropagation();
-  markSeen();
-  open(
-    "<b>🔔 Notifications</b>" +
-      ($("#alerts").innerHTML || "<span>No new alerts</span>"),
-  );
-};
 let opener = null;
 document.addEventListener("click", (e) => {
   const tapped = e.target.closest('.who, #bell, a[href="#more"]');
