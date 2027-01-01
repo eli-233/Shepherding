@@ -118,7 +118,7 @@ window.DEPARTMENTS = {
   "Sanctuary Keeping and Sanitation": "🧹",
   "Decoration": "🌸",
   "Catering": "🍲",
-  "Maintenance and Projescts": "🔧🏗️",
+  "Maintenance and Projects": "🔧🏗️",
   "Interpretation": "🌐",
   "Leadership": "👑",
 };
