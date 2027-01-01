@@ -92,8 +92,6 @@ all(".church", (e) =>
 );
 $("#br").textContent = br.name;
 $("#nick").textContent = br.nick || "";
-$("#bn").textContent = follow.length;
-$("#badge").textContent = follow.length || "";
 $("#foot").textContent =
   `${mother} — ${br.name}${br.nick ? " - " + br.nick : ""} — Shepherding System v1.0`;
 function tick() {
@@ -200,6 +198,14 @@ const birthdays = members.filter((m) => {
   return next - t < 7 * 864e5;
 });
 const notes = [];
+const waiting = follow.filter((x) => x.n < 3);
+if (waiting.length)
+  notes.push([
+    "🔔",
+    `${waiting.length} member(s) need follow-up`,
+    waiting.map((x) => full(x.m)).slice(0, 3).join(", "),
+    "absent",
+  ]);
 if (two)
   notes.push([
     "🔔",
@@ -229,6 +235,18 @@ if (birthdays.length)
     birthdays.map(full).join(", "),
     "members",
   ]);
+// the number on the bell counts only notifications that have not been opened yet
+const seen = get("shepherding_seen", []);
+const ids = notes.map((x) => x[1] + "|" + x[2] + "|" + (last ? last.date : ""));
+const unread = ids.filter((id) => !seen.includes(id)).length;
+$("#bn").textContent = unread || "";
+$("#badge").textContent = unread || "";
+const markSeen = () => {
+  localStorage.setItem("shepherding_seen", JSON.stringify(ids));
+  $("#bn").textContent = "";
+  $("#badge").textContent = "";
+};
+document.querySelector('a[aria-label="Alerts"]')?.addEventListener("click", markSeen);
 $("#alerts").innerHTML =
   notes
     .map(
@@ -277,6 +295,7 @@ const sheet = $("#sheet"),
   };
 $("#bell").onclick = (e) => {
   e.stopPropagation();
+  markSeen();
   open(
     "<b>🔔 Notifications</b>" +
       ($("#alerts").innerHTML || "<span>No new alerts</span>"),
