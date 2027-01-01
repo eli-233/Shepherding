@@ -52,6 +52,14 @@ const sheep = (x) => `<g transform="translate(${x} 0)"><g class="step">
     @keyframes bob { to { transform: translateY(-3px); } }
     @keyframes leave { to { transform: translateX(30px); } }`;
   document.head.append(style);
+// a tap outside the More or bell box closes it, without pressing what is behind
+addEventListener("click", (e) => {
+  const sheet = document.querySelector("#sheet");
+  if (!sheet || sheet.hidden || !e.isTrusted || sheet.contains(e.target) || e.target.closest('#bell, .who, a[href="#more"]')) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  sheet.hidden = true;
+}, true);
 let overlay, timer;
 const hide = () => { clearTimeout(timer); overlay?.remove(); overlay = null; };
 const show = () => {

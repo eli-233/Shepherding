@@ -64,12 +64,23 @@ $("#rows").addEventListener("click", (e) => {
   const panel = $("#panel");
   panel.hidden = false;
   panel.innerHTML = `<h3>✅ Mark as Followed Up</h3>${face(m)}<p><b>${esc(fullName(m))}</b></p>
-    <label>Method<select id="method"><option>Call</option><option>Visit</option><option>WhatsApp</option><option>SMS</option><option>Other</option></select></label>
-    <label>Report / Reason<textarea id="report" maxlength="300" rows="4"></textarea></label>
-    <label>Next check-in<input id="next" type="date" min="${today()}"></label>
+    <label>Method *<select id="method"><option value="">Choose</option><option>Call</option><option>Visit</option><option>WhatsApp</option><option>SMS</option><option>Other</option></select></label>
+    <label>Report / Reason *<textarea id="report" maxlength="300" rows="4"></textarea></label>
+    <label>Next check-in *<input id="next" type="date" min="${today()}"></label>
+    <p id="warn" role="alert" style="color:#c4332b"></p>
     <button type="button" class="pill blue" id="done">✓ Save follow-up</button><button type="button" class="pill" id="cancel">Cancel</button>`;
   $("#cancel").onclick = () => (panel.hidden = true);
   $("#done").onclick = () => {
+    const missing = [["method", "the method"], ["report", "a report"], ["next", "the next check-in date"]].filter(([id]) => !$("#" + id).value.trim());
+    if (missing.length) {
+      $("#warn").textContent = "⚠️ Please add " + missing.map((x) => x[1]).join(", ") + ".";
+      $("#" + missing[0][0]).focus();
+      return;
+    }
+    if ($("#next").value < today()) {
+      $("#warn").textContent = "⚠️ The next check-in date cannot be in the past.";
+      return;
+    }
     const all = get("shepherding_followups");
     all.push({ id: m.id, service: last.service, last: last.date, date: today(), method: $("#method").value, report: $("#report").value.trim(), next: $("#next").value });
     localStorage.setItem("shepherding_followups", JSON.stringify(all));
