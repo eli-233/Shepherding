@@ -1,0 +1,11 @@
+.remind{background:rgba(255,238,205,.85)!important;margin-bottom:12px}
+.stats b{font-size:28px;display:block}
+.work{display:flex;gap:12px;align-items:flex-start}.work>.box:first-child{flex:1;min-width:0}.panel{width:290px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters>*,.panel select,.panel textarea,.panel input,.acts select{padding:9px;font-size:16px;border:1px solid #cbd5f0;border-radius:10px;background:#fff}.filters input{flex:1;min-width:180px}
+.panel label{display:block;font-weight:bold;font-size:13px;margin-bottom:8px}.panel label>*{display:block;width:100%}.panel .pill{width:100%;margin-top:6px}
+.row{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #e8ecf8;margin-top:8px}
+.face{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#e3ebff;color:var(--b);display:inline-flex;align-items:center;justify-content:center;font-weight:bold}
+.name small{display:block;color:#5a6894}.name .missed{color:#b85b00}
+.status{background:#ffe7c2;border-radius:8px;padding:5px 8px;font-size:12px}.status.ok{background:#d6f2df}
+.acts{display:flex;flex-direction:column;gap:6px}
+@media(max-width:860px){.work{flex-direction:column;align-items:stretch}.panel{width:auto;order:-1}.row{grid-template-columns:auto 1fr}.status,.acts{grid-column:2;justify-self:start}.acts{flex-direction:row}.head{flex-wrap:wrap}.head .blue{display:none}.filters select{flex:1}}

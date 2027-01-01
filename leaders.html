@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leaders and Access - Shepherding</title>
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="register.css">
 <style>
   body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#12275a;display:flex}
   .sidebar{width:240px;min-height:100vh;background:#0b2a6b;color:white;padding:24px;box-sizing:border-box}
@@ -28,21 +30,41 @@
 </style>
 <link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
 <script src="loader.js"></script>
+<style>body{display:block!important;margin:0!important;padding:0!important}main .main{margin:0!important;padding:0!important;width:auto!important}main .card{background:rgba(255,255,255,.6)}</style>
 </head>
-<body>
-<aside class="sidebar">
-  <h1>Shepherd<span class="gold">i</span>ng</h1>
-  <p class="gold">━━━━ 🌿</p>
-  <a href="dashboard.html">Dashboard</a>
-  <a href="register.html">Register Member</a>
-  <a href="attendance.html">Mark Attendance</a>
-  <a href="absent.html">Absent Alerts</a>
-  <a href="departments.html">Departments and Service Days</a>
-  <a href="leaders.html">Leaders and Access</a>
-  <a href="settings.html">Settings</a>
-</aside>
+<body data-page="leaders">
+<aside>
+      <svg
+        class="leaf"
+        viewBox="0 0 46 600"
+        preserveAspectRatio="none"
+        fill="none"
+        stroke="#c9a22e"
+      >
+        <path d="M40 0Q0 200 34 380T30 600" stroke-width="2" />
+        <path
+          d="M19 190q22-6 24-34-24 6-24 34M24 320q20-2 26-28-22 2-26 28"
+          fill="#c9a22e"
+        />
+      </svg>
+      <div class="brand">
+        <img src="images/dash-2.png" alt="" />
+        <div><b>Shepherding</b><small>Care for His people</small></div>
+      </div>
+      <nav id="side"></nav>
+      <div class="quote">
+        One flock. One shepherd. Connected in faith, service and love.<br /><br />John
+        10:11
+      </div>
+      <div class="me">
+        <button class="av who" aria-label="Profile"></button>
+        <div><b class="full"></b><br />Administrator</div>
+      </div>
+    </aside>
+<main>
+<div class="phone"><a class="pill" href="dashboard.html" aria-label="Back">‹</a><div class="brand"><img src="images/dash-2.png" alt=""><div><b>Shepherding</b><small>Care for His people</small></div></div><button class="av who" aria-label="Profile"></button></div>
 
-<main class="main">
+<div class="main">
   <div style="text-align:right">
     <select style="width:auto"><option>Branch - Nickname</option></select>
     <button onclick="document.getElementById('name').focus()">+ Add Leader</button>
@@ -115,8 +137,11 @@
     <button onclick="changeShepherd()">Change Shepherd</button>
     <p id="changeMessage"></p>
   </div>
-</main>
+</div>
 
+<footer><span id="foot"></span><span id="live"></span></footer>
+</main>
+<nav id="tabs"></nav><div class="sheet" id="sheet" hidden></div>
 <script>
 let leaders = JSON.parse(localStorage.getItem("shepherding_leaders") || "[]");
 function saveLeaders(){ localStorage.setItem("shepherding_leaders", JSON.stringify(leaders)); }
@@ -204,5 +229,7 @@ memberInput.addEventListener("input", function(){
   if(f && memberInput.value) document.getElementById("currentShepherd").value = f.shepherd || "No shepherd yet";
 });
 </script>
+<script src="menu.js"></script>
+<script src="profile.js"></script>
 </body>
 </html>

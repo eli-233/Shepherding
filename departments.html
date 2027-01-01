@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html>
-<head>
+<head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Departments</title>
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="register.css">
 <style>
 body{font-family:Arial,sans-serif;background:#f4f6f5;margin:0;padding:16px}
 .card{background:#fff;border-radius:16px;padding:18px;max-width:560px;margin:0 auto 16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
@@ -21,8 +23,40 @@ button.light{background:#e8f3ec;color:#2e7d52}
 </style>
 <link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
 <script src="loader.js"></script>
+<style>body{display:block!important;margin:0!important;padding:0!important}main .main{margin:0!important;padding:0!important;width:auto!important}main .card{background:rgba(255,255,255,.6)}</style>
 </head>
-<body>
+<body data-page="departments">
+<aside>
+      <svg
+        class="leaf"
+        viewBox="0 0 46 600"
+        preserveAspectRatio="none"
+        fill="none"
+        stroke="#c9a22e"
+      >
+        <path d="M40 0Q0 200 34 380T30 600" stroke-width="2" />
+        <path
+          d="M19 190q22-6 24-34-24 6-24 34M24 320q20-2 26-28-22 2-26 28"
+          fill="#c9a22e"
+        />
+      </svg>
+      <div class="brand">
+        <img src="images/dash-2.png" alt="" />
+        <div><b>Shepherding</b><small>Care for His people</small></div>
+      </div>
+      <nav id="side"></nav>
+      <div class="quote">
+        One flock. One shepherd. Connected in faith, service and love.<br /><br />John
+        10:11
+      </div>
+      <div class="me">
+        <button class="av who" aria-label="Profile"></button>
+        <div><b class="full"></b><br />Administrator</div>
+      </div>
+    </aside>
+<main>
+<div class="phone"><a class="pill" href="dashboard.html" aria-label="Back">‹</a><div class="brand"><img src="images/dash-2.png" alt=""><div><b>Shepherding</b><small>Care for His people</small></div></div><button class="av who" aria-label="Profile"></button></div>
+
 <div class="card">
 <h2>Departments</h2>
 <p>Add each department and the days it meets.</p>
@@ -38,6 +72,9 @@ button.light{background:#e8f3ec;color:#2e7d52}
 <div id="list"></div>
 <button class="light" onclick="location.href='dashboard.html'">Back to Dashboard</button>
 </div>
+<footer><span id="foot"></span><span id="live"></span></footer>
+</main>
+<nav id="tabs"></nav><div class="sheet" id="sheet" hidden></div>
 <script>
 const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const letters=["S","M","T","W","T","F","S"];
@@ -73,5 +110,7 @@ drawList();
 }
 drawDays();drawList();
 </script>
+<script src="menu.js"></script>
+<script src="profile.js"></script>
 </body>
 </html>

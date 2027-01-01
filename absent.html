@@ -1,104 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Absent Alerts - Shepherding</title>
-<style>
-  body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#12275a;display:flex}
-  .sidebar{width:240px;min-height:100vh;background:#0b2a6b;color:white;padding:24px;box-sizing:border-box}
-  .sidebar a{display:block;color:white;text-decoration:none;padding:12px 0}
-  .gold{color:#d4af37}.main{flex:1;padding:28px}
-  .box{background:white;padding:28px;border-radius:18px;max-width:860px}
-  label{font-weight:bold;display:block;margin-top:16px}
-  input,select{padding:12px;margin-top:6px;border:1px solid #c9d6f2;border-radius:10px}
-  button{background:#1450b4;color:white;border:0;padding:11px 15px;border-radius:10px;cursor:pointer;margin:8px 6px 0 0}
-  .light{background:white;color:#1450b4;border:1px solid #1450b4}
-  .alert{padding:16px;border:1px solid #f0d9a8;background:#fff8e8;border-radius:14px;margin-top:14px}
-  .urgent{border-color:#e8a8a8;background:#fff0f0}
-  #loading{display:none;text-align:center;font-size:28px;margin-top:18px;animation:blink 1.2s infinite}
-  @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
-</style>
-<link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
-<script src="loader.js"></script>
-</head>
-<body>
-<aside class="sidebar">
-  <h1>Shepherd<span class="gold">i</span>ng</h1>
-  <p class="gold">━━━━ 🌿</p>
-  <a href="dashboard.html">Dashboard</a>
-  <a href="register.html">Register Member</a>
-  <a href="attendance.html">Mark Attendance</a>
-  <a href="absent.html">Absent Alerts</a>
-  <a href="departments.html">Departments and Service Days</a>
-  <a href="leaders.html">Leaders and Access</a>
-  <a href="settings.html">Settings</a>
-</aside>
-
-<main class="main">
-  <div style="text-align:right">
-    <select><option>Branch - Nickname</option></select>
-    <button onclick="location.href='leaders.html'">+ Add Leader</button>
-    <button onclick="location.href='register.html'">+ Register Member</button>
-  </div>
-
-  <h2>Absent Alerts</h2>
-  <p>Members who missed a service they normally attend.</p>
-
-  <div class="box">
-    <label>Service</label>
-    <select id="service">
-      <option>Morning Service</option>
-      <option>Evening Service</option>
-      <option>Midweek Service</option>
-      <option>Prayer Meeting</option>
-    </select>
-
-    <label>Alert after</label>
-    <select id="after">
-      <option>1 missed service</option>
-      <option>2 missed services</option>
-      <option>3 missed services</option>
-    </select>
-
-    <br><button onclick="checkAbsent()">Check Absent</button>
-    <div id="loading">🐑 🐑 🐑 🧑🏾‍🌾<br><small>Loading...</small></div>
-    <div id="list"></div>
-  </div>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Absent Alerts</title>
+<link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="register.css"><link rel="stylesheet" href="absent.css"><link rel="manifest" href="manifest.json"><script src="loader.js"></script></head><body data-page="absent">
+<aside>
+      <svg
+        class="leaf"
+        viewBox="0 0 46 600"
+        preserveAspectRatio="none"
+        fill="none"
+        stroke="#c9a22e"
+      >
+        <path d="M40 0Q0 200 34 380T30 600" stroke-width="2" />
+        <path
+          d="M19 190q22-6 24-34-24 6-24 34M24 320q20-2 26-28-22 2-26 28"
+          fill="#c9a22e"
+        />
+      </svg>
+      <div class="brand">
+        <img src="images/dash-2.png" alt="" />
+        <div><b>Shepherding</b><small>Care for His people</small></div>
+      </div>
+      <nav id="side"></nav>
+      <div class="quote">
+        One flock. One shepherd. Connected in faith, service and love.<br /><br />John
+        10:11
+      </div>
+      <div class="me">
+        <button class="av who" aria-label="Profile"></button>
+        <div><b class="full"></b><br />Administrator</div>
+      </div>
+    </aside>
+<main>
+<div class="phone"><a class="pill" href="dashboard.html" aria-label="Back">‹</a><div class="brand"><img src="images/dash-2.png" alt=""><div><b>Shepherding</b><small>Care for His people</small></div></div><button class="av who" aria-label="Profile"></button></div>
+<div class="head"><div><span class="tag">🔔 Follow-Up</span><h1>Absent Alerts 🌿</h1><p>Follow up with members who missed service.</p></div><a class="pill blue" href="register.html">+ Register Member</a></div>
+<div class="box remind" id="remind"></div><div class="stats" id="stats"></div>
+<div class="work"><div class="box"><div class="filters"><input id="search" placeholder="🔍 Search name or phone"><select id="status"><option value="todo">Not yet followed up</option><option value="done">Followed up</option><option value="">All status</option></select><select id="dept"></select><select id="lead"></select></div><div id="rows"></div></div>
+<div class="box panel" id="panel" hidden></div></div>
+<footer><span id="foot"></span><span id="live"></span></footer>
 </main>
-
-<script>
-const cfg=JSON.parse(localStorage.getItem("shepherding_settings")||"{}");
-if((cfg.serviceDays||[]).length) document.getElementById("service").innerHTML="";
-(cfg.serviceDays||[]).forEach(d=>document.getElementById("service").add(new Option(d.name||"Service")));
-const get=k=>JSON.parse(localStorage.getItem(k)||"[]");
-const esc=t=>String(t||"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
-const key=m=>(m.known_name||m.first_name)+" "+m.last_name;
-if(cfg.absent) document.getElementById("after").selectedIndex=Math.min(cfg.absent,3)-1;
-let found=[],last="",service="";
-function checkAbsent(){
-  service=document.getElementById("service").value;
-  const need=document.getElementById("after").selectedIndex+1, byDate={};
-  get("shepherding_attendance").filter(r=>r.service===service).forEach(r=>byDate[r.date]=(byDate[r.date]||[]).concat(r.present));
-  const dates=Object.keys(byDate).sort().reverse(); last=dates[0];
-  const list=document.getElementById("list");
-  if(!last){list.innerHTML="<p>No attendance saved for this service yet.</p>";return;}
-  const done=get("shepherding_followups");
-  found=get("shepherding_members").map(m=>{let n=0;while(n<dates.length&&!byDate[dates[n]].includes(key(m)))n++;return {...m,missed:n};})
-    .filter(m=>m.missed>=need&&!done.some(f=>f.id===m.id&&f.service===service&&f.last===last));
-  list.innerHTML=found.length?found.map((m,i)=>`<div class="alert ${m.missed>=3?'urgent':''}"><b>${esc(fullName(m))}</b><br>
-  <small>Missed ${m.missed} service(s) - Shepherd: ${esc(m.shepherd)||'Not assigned'}</small><br>
-  <button onclick="sendSMS(${i})">Send SMS</button><button class="light" onclick="share(${i})">Share to Shepherd</button>
-  <button class="light" onclick="followed(${i})">Followed Up ✓</button></div>`).join(""):"<p>No one needs follow-up for this service.</p>";
-}
-function sendSMS(i){const m=found[i];if(!m.phone){alert("No phone number saved.");return;}
-  location.href="sms:"+m.phone+"?body="+encodeURIComponent("Hello "+(m.known_name||m.first_name)+", we missed you at church. We hope you are well.");}
-function share(i){const m=found[i];
-  const t="Please follow up on "+fullName(m)+". Missed "+m.missed+" "+service+"(s). Phone: "+(m.phone||"none");
-  if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(t));}
-function followed(i){const report=prompt("Short report:");if(report===null)return;
-  const all=get("shepherding_followups");all.push({id:found[i].id,service,last,report,date:new Date().toISOString().slice(0,10)});
-  localStorage.setItem("shepherding_followups",JSON.stringify(all));checkAbsent();}
-</script>
-</body>
-</html>
+<nav id="tabs"></nav><div class="sheet" id="sheet" hidden></div>
+<script src="shell.js"></script><script src="absent.js"></script><script src="profile.js"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
+</body></html>
