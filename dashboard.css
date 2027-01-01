@@ -681,9 +681,10 @@ body::after { background-size: contain; }
 @media (max-width: 860px) { body::after { top: 0; left: 0; height: auto; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); background-size: contain; } }
 @media (max-width: 860px) { body::after { bottom: calc(108px + env(safe-area-inset-bottom, 0px)); opacity: .42; } .box { backdrop-filter: none; } }
 
-/* mountains along the top of every page */
-body::before { content: ""; position: fixed; z-index: -1; top: 0; right: 0; left: 0; height: 230px; background: url(images/bg-hills.svg) center / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); pointer-events: none; }
-@media (min-width: 861px) { body::before { left: 260px; } }
-@media (max-width: 860px) { body::before { height: 190px; } }
-/* side menu pictures */
-aside { background: url(images/bg-side2.png) right 20px top 80px / 68px auto no-repeat, url(images/bg-side.png) center bottom 62px / 96% auto no-repeat, url(images/bg-hills-side.svg) center bottom / 100% 150px no-repeat, linear-gradient(175deg,#04206b,#062f96 55%,#031a5c); }
+/* phones and upright tablets: flock and tree higher up, shepherd and lost sheep at the bottom */
+@media (max-width: 860px) {
+  body::before { content: ""; position: fixed; z-index: -1; top: 110px; right: 0; left: 0; height: 40vh; background: url(images/bg-flock.png) center top / contain no-repeat; opacity: .42; pointer-events: none; }
+  body::after { background: url(images/bg-lost.png) right 12px bottom / 62% auto no-repeat; top: auto; height: 32vh; }
+}
+/* side menu: one picture only */
+aside { background: url(images/bg-side.png) center bottom 62px / 96% auto no-repeat, linear-gradient(175deg,#04206b,#062f96 55%,#031a5c); }
