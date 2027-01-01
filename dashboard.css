@@ -675,3 +675,8 @@ main { background: transparent; isolation: auto; }
 aside { background: url(images/bg-side.png) center bottom 175px / 88% auto no-repeat, linear-gradient(175deg,#04206b,#062f96 55%,#031a5c); }
 @media (min-width: 861px) { body::after { left: 260px; } }
 @media (max-width: 860px) { body::after { bottom: 70px; background-size: 170% auto; } }
+
+/* show the whole drawing on every screen: shrink it to fit, never crop it */
+body::after { background-size: contain; }
+@media (max-width: 860px) { body::after { top: 0; left: 0; height: auto; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); background-size: contain; } }
+@media (max-width: 860px) { body::after { bottom: calc(108px + env(safe-area-inset-bottom, 0px)); opacity: .42; } .box { backdrop-filter: none; } }
