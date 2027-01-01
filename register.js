@@ -43,23 +43,18 @@ document.addEventListener("click", (e) => {
 const DEFAULT_DEPARTMENTS = Object.keys(DEPARTMENTS);
 function drawDepartments(selected) {
   const saved = read("shepherding_departments", []).map((d) => d.name);
-  const names = ["Not Yet in a Department", ...new Set([...DEFAULT_DEPARTMENTS, ...saved])];
+  // one of each, even if the spelling differs a little
+  const same = { ushers: "ushering", intercessory: "prayer", "sunday school": "children", benevolence: "welfare", "follow up": "follow-up", "men's ministry": "men", "women's ministry": "women" };
+  const seen = new Set();
+  const names = ["Not Yet in a Department", ...DEFAULT_DEPARTMENTS, ...saved].filter((n) => {
+    let k = String(n).trim().toLowerCase().replace(/ (department|ministry)$/, "");
+    k = same[k] || k;
+    return !seen.has(k) && seen.add(k);
+  });
   const emoji = DEPARTMENTS;
   $("#department").innerHTML = names.map((n) => `<option value="${esc(n)}">${emoji[n] || "🏷️"} ${esc(n)}</option>`).join("");
   if (selected) $("#department").value = selected;
-  $("#chips").innerHTML = names.map((n) => `<span role="button" tabindex="0" data-name="${esc(n)}">${esc(n)}</span>`).join("");
-  markChip();
 }
-function markChip() {
-  document.querySelectorAll("#chips span").forEach((c) => c.classList.toggle("on", c.dataset.name === $("#department").value));
-}
-$("#department").onchange = markChip;
-$("#chips").onclick = $("#chips").onkeydown = (e) => {
-  const name = e.target.dataset.name;
-  if (!name || (e.key && e.key !== "Enter")) return;
-  $("#department").value = name;
-  markChip();
-};
 drawDepartments();
 const leaders = read("shepherding_leaders", []).map((l) => l.title + " " + l.name);
 $("#shepherd").innerHTML = '<option value="">No shepherd yet</option>' + leaders.map((n) => `<option>${esc(n)}</option>`).join("");
