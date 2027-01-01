@@ -29,6 +29,7 @@
   @keyframes blink{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
 </style>
 <link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
+<script src="lists.js"></script>
 <script src="loader.js"></script>
 <style>body{display:block!important;margin:0!important;padding:0!important}main .main{margin:0!important;padding:0!important;width:auto!important}main .card{background:rgba(255,255,255,.6)}</style>
 </head>
@@ -78,10 +79,7 @@
     <div class="row">
       <div>
         <label>Title</label>
-        <select id="title">
-          <option>Pastor</option><option>Brother</option><option>Sister</option>
-          <option>Elder</option><option>Deacon</option><option>Bishop</option>
-        </select>
+        <select id="title"></select>
       </div>
       <div>
         <label>Name</label>
@@ -93,13 +91,7 @@
       </div>
       <div>
         <label>Department</label>
-        <select id="department">
-          <option>Media</option><option>Choir</option><option>Ushering</option>
-          <option>Protocol</option><option>Prayer</option>
-          <option>Evangelism / Follow-Up</option><option>Children</option>
-          <option>Youth</option><option>Men</option><option>Women</option>
-          <option>All Departments</option>
-        </select>
+        <select id="department"></select>
       </div>
     </div>
 
@@ -228,6 +220,10 @@ memberInput.addEventListener("input", function(){
   let f = allMembers.find(m => ((m.known_name || "") + " " + (m.first_name || "") + " " + (m.last_name || "")).toLowerCase().includes(memberInput.value.toLowerCase()));
   if(f && memberInput.value) document.getElementById("currentShepherd").value = f.shepherd || "No shepherd yet";
 });
+</script>
+<script>
+TITLES.forEach((t) => document.getElementById("title").add(new Option(t)));
+fillDepartments(document.getElementById("department"), "", "All Departments");
 </script>
 <script src="menu.js"></script>
 <script src="profile.js"></script>

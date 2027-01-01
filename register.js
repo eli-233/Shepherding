@@ -40,35 +40,13 @@ document.addEventListener("click", (e) => {
 });
 
 // Lists
-const DEFAULT_DEPARTMENTS = Object.keys(DEPARTMENTS);
-function drawDepartments(selected) {
-  const saved = read("shepherding_departments", []).map((d) => d.name);
-  // one of each, even if the spelling differs a little
-  const same = { ushers: "ushering", intercessory: "prayer", "sunday school": "children", benevolence: "welfare", "follow up": "follow-up", "men's ministry": "men", "women's ministry": "women" };
-  const seen = new Set();
-  const names = ["Not Yet in a Department", ...DEFAULT_DEPARTMENTS, ...saved].filter((n) => {
-    let k = String(n).trim().toLowerCase().replace(/ (department|ministry)$/, "");
-    k = same[k] || k;
-    return !seen.has(k) && seen.add(k);
-  });
-  const emoji = DEPARTMENTS;
-  $("#department").innerHTML = names.map((n) => `<option value="${esc(n)}">${emoji[n] || "🏷️"} ${esc(n)}</option>`).join("");
-  if (selected) $("#department").value = selected;
-}
+const drawDepartments = () => fillDepartments($("#department"));
 drawDepartments();
 const leaders = read("shepherding_leaders", []).map((l) => l.title + " " + l.name);
 $("#shepherd").innerHTML = '<option value="">No shepherd yet</option>' + leaders.map((n) => `<option>${esc(n)}</option>`).join("");
 const members = () => read("shepherding_members", []);
 suggest($("#invited"), () => [...leaders, ...members().map((m) => m.first_name + " " + m.last_name)]);
 
-$("#addDept").onclick = () => {
-  const name = (prompt("New department name:") || "").trim();
-  if (!name) return;
-  const saved = read("shepherding_departments", []);
-  if (!saved.some((d) => d.name.toLowerCase() === name.toLowerCase())) saved.push({ name, days: [] });
-  localStorage.setItem("shepherding_departments", JSON.stringify(saved));
-  drawDepartments(name);
-};
 
 // Phone numbers
 const CODES = ["🇬🇭 +233", "🇳🇬 +234", "🇨🇮 +225", "🇹🇬 +228", "🇧🇫 +226", "🇧🇯 +229", "🇳🇪 +227", "🇲🇱 +223", "🇸🇳 +221", "🇬🇲 +220", "🇬🇳 +224", "🇸🇱 +232", "🇱🇷 +231", "🇨🇻 +238", "🇨🇲 +237", "🇬🇦 +241", "🇨🇬 +242", "🇨🇩 +243", "🇦🇴 +244", "🇹🇩 +235", "🇰🇪 +254", "🇺🇬 +256", "🇹🇿 +255", "🇷🇼 +250", "🇧🇮 +257", "🇪🇹 +251", "🇸🇸 +211", "🇸🇩 +249", "🇸🇴 +252", "🇿🇦 +27", "🇳🇦 +264", "🇧🇼 +267", "🇿🇼 +263", "🇿🇲 +260", "🇲🇼 +265", "🇲🇿 +258", "🇱🇸 +266", "🇸🇿 +268", "🇲🇬 +261", "🇲🇺 +230", "🇪🇬 +20", "🇱🇾 +218", "🇹🇳 +216", "🇩🇿 +213", "🇲🇦 +212", "🇺🇸 +1", "🇨🇦 +1", "🇯🇲 +1876", "🇹🇹 +1868", "🇲🇽 +52", "🇧🇷 +55", "🇦🇷 +54", "🇨🇴 +57", "🇨🇱 +56", "🇵🇪 +51", "🇬🇧 +44", "🇮🇪 +353", "🇫🇷 +33", "🇩🇪 +49", "🇮🇹 +39", "🇪🇸 +34", "🇵🇹 +351", "🇳🇱 +31", "🇧🇪 +32", "🇨🇭 +41", "🇦🇹 +43", "🇸🇪 +46", "🇳🇴 +47", "🇩🇰 +45", "🇫🇮 +358", "🇵🇱 +48", "🇨🇿 +420", "🇬🇷 +30", "🇷🇴 +40", "🇭🇺 +36", "🇺🇦 +380", "🇷🇺 +7", "🇹🇷 +90", "🇮🇱 +972", "🇯🇴 +962", "🇱🇧 +961", "🇸🇦 +966", "🇦🇪 +971", "🇶🇦 +974", "🇰🇼 +965", "🇴🇲 +968", "🇧🇭 +973", "🇮🇳 +91", "🇵🇰 +92", "🇧🇩 +880", "🇱🇰 +94", "🇳🇵 +977", "🇨🇳 +86", "🇭🇰 +852", "🇯🇵 +81", "🇰🇷 +82", "🇵🇭 +63", "🇻🇳 +84", "🇹🇭 +66", "🇲🇾 +60", "🇸🇬 +65", "🇮🇩 +62", "🇦🇺 +61", "🇳🇿 +64", "🇫🇯 +679", "🇵🇬 +675"];

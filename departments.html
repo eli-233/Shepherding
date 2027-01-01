@@ -22,6 +22,7 @@ button.light{background:#e8f3ec;color:#2e7d52}
 #msg{text-align:center;color:#2e7d52;font-weight:bold;margin-top:12px}
 </style>
 <link rel="manifest" href="manifest.json"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script><style>@media(max-width:700px){body{display:block!important}.sidebar{width:100%!important;min-height:0!important}.sidebar a{display:inline-block!important;margin-right:12px}.main{padding:14px!important}.row{grid-template-columns:1fr!important}}</style>
+<script src="lists.js"></script>
 <script src="loader.js"></script>
 <style>body{display:block!important;margin:0!important;padding:0!important}main .main{margin:0!important;padding:0!important;width:auto!important}main .card{background:rgba(255,255,255,.6)}</style>
 </head>
@@ -109,6 +110,15 @@ localStorage.setItem("shepherding_departments",JSON.stringify(departments));
 drawList();
 }
 drawDays();drawList();
+</script>
+<script>
+{
+  const box = document.createElement("div");
+  box.className = "card";
+  box.innerHTML = '<h3>All departments</h3><select aria-label="All departments" style="width:100%;font-size:16px;padding:9px"></select>';
+  document.getElementById("list").closest(".card, div").before(box);
+  fillDepartments(box.querySelector("select"), "", "Open the list");
+}
 </script>
 <script src="menu.js"></script>
 <script src="profile.js"></script>

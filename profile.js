@@ -60,9 +60,10 @@
     card().innerHTML = `${picture()}<label>Photo (take or upload)<input type="file" accept="image/*"></label>
       <label>Title<select id="p-title">${TITLES.map((t) => `<option ${t === user.title ? "selected" : ""}>${t}</option>`).join("")}</select></label><label>Full name<input id="p-name" value="${esc(user.name)}"></label>
       ${fields.map(([k, label, type]) => k === "department" || k === "languages"
-        ? `<label>${label}<select id="p-${k}"><option value="">Choose</option>${(k === "department" ? Object.keys(DEPARTMENTS) : LANGUAGES).map((o) => `<option value="${o}" ${o === me[k] ? "selected" : ""}>${DEPARTMENTS[o] || ""} ${o}</option>`).join("")}</select></label>`
+        ? `<label>${label}<select id="p-${k}"><option value="">Choose</option>${(k === "department" ? [] : LANGUAGES).map((o) => `<option value="${o}" ${o === me[k] ? "selected" : ""}>${DEPARTMENTS[o] || ""} ${o}</option>`).join("")}</select></label>`
         : `<label>${label}<input id="p-${k}" type="${type}" value="${esc(me[k])}"></label>`).join("")}
       <button class="main save">Save</button><button class="cancel">Cancel</button>`;
+    fillDepartments(document.getElementById("p-department"), me.department, "Choose");
     suggest(document.getElementById("p-address"), () => TOWNS);
     let photo = me.photo;
     card().querySelector("[type=file]").onchange = async (e) => {
@@ -77,7 +78,7 @@
     };
     card().querySelector(".cancel").onclick = view;
     card().querySelector(".save").onclick = () => {
-      fields.forEach(([k]) => { me[k] = document.getElementById("p-" + k).value.trim(); });
+      fields.forEach(([k]) => { me[k] = document.getElementById("p-" + k).value.trim().replace(/^Choose$/, ""); });
       me.photo = photo;
       user.title = document.getElementById("p-title").value;
       user.name = document.getElementById("p-name").value.trim() || user.name;
