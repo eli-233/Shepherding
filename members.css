@@ -1,0 +1,12 @@
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters>*,#detail input,#detail select{padding:9px;font-size:16px;border:1px solid #cbd5f0;border-radius:12px;background:#fff}.filters input{flex:1;min-width:200px}
+.letter{margin:14px 0 0;color:var(--b)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 6px;border-top:1px solid #e8ecf8}
+.who-row{display:flex;gap:12px;align-items:center;cursor:pointer;flex:1;min-width:220px}.name small{display:block;color:#5a6894}
+.face{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#e3ebff;color:var(--b);display:inline-flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.row .pill,#detail .acts .pill{font-size:13px}
+#detail{position:fixed;inset:0;z-index:80;background:rgba(3,20,80,.35);display:flex;align-items:center;justify-content:center;padding:16px}#detail[hidden]{display:none}
+#detail .card{width:min(420px,100%);max-height:100%;overflow:auto;background:rgba(255,255,255,.96);border-radius:24px;padding:20px;text-align:center}
+#detail .face{width:110px;height:110px;font-size:40px;border:3px solid var(--g)}
+#detail dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;font-size:14px}#detail dt{color:#5a6894}#detail dd{margin:0}
+#detail label{display:block;text-align:left;font-size:13px;margin-bottom:6px}#detail label>*{display:block;width:100%;box-sizing:border-box}
+#detail .card>.pill{width:100%;margin-top:8px}#detail .acts{justify-content:center}#warn{color:#c4332b}

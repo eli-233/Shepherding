@@ -75,6 +75,7 @@ addEventListener("pageshow", (e) => e.persisted && hide());
 addEventListener("DOMContentLoaded", footTotal);
 addEventListener("beforeunload", (e) => {
   if (e.defaultPrevented) return hide();
+  if (Date.now() - window.noWalk < 2000) return;
   clearTimeout(timer);
   sessionStorage.setItem("walking", "1");
   show();
@@ -83,6 +84,8 @@ let replaying = false;
 document.addEventListener("click", (event) => {
   const target = event.target.closest("button, a[href]");
   if (replaying || !target || target.closest(".pw")) return;
+  // calls and messages open another app, so no loading screen
+  if (target.matches('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"], a[target="_blank"]')) { window.noWalk = Date.now(); return; }
   event.preventDefault();
   event.stopPropagation();
   if (overlay) return;
